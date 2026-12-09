@@ -43,7 +43,7 @@
 <div class="card mt-3.5 p-4 grid grid-cols-3 gap-2">
     <div class="pr-2 border-r border-slate-100">
         <p class="text-[11px] text-slate-500">Saldo dapat ditarik</p>
-        <p class="font-extrabold text-[15px] text-[#0f1b4d] mt-1 truncate">{{ rupiah($user->available) }}</p>
+        <p class="font-extrabold text-[15px] text-[#2d0b0e] mt-1 truncate">{{ rupiah($user->available) }}</p>
         <button type="button" onclick="openModal('withdrawModal')" class="text-xs font-bold text-[#59171b] mt-1.5 inline-flex items-center gap-0.5">Tarik <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></button>
     </div>
     <div class="px-2 border-r border-slate-100">
@@ -53,7 +53,7 @@
     </div>
     <div class="pl-2">
         <p class="text-[11px] text-slate-500">Project selesai</p>
-        <p class="font-extrabold text-[22px] text-[#0f1b4d] leading-tight mt-0.5">{{ $monthTasks }}</p>
+        <p class="font-extrabold text-[22px] text-[#2d0b0e] leading-tight mt-0.5">{{ $monthTasks }}</p>
         <p class="text-[11px] text-slate-400">bulan ini</p>
     </div>
 </div>
@@ -62,7 +62,7 @@
 <div class="flex items-end justify-between mt-7 mb-3">
     <div>
         <p class="label">Peluang penghasilan</p>
-        <h2 class="text-xl font-extrabold text-[#0f1b4d]">Project Belanja Insentif</h2>
+        <h2 class="text-xl font-extrabold text-[#2d0b0e]">Project Belanja Insentif</h2>
     </div>
     <button type="button" onclick="openModal('termsModal')" class="w-7 h-7 rounded-full border border-slate-200 text-slate-400 grid place-items-center" aria-label="Info"><i data-lucide="info" class="w-4 h-4"></i></button>
 </div>
@@ -72,7 +72,7 @@
         $palette = [
             ['bg-rose-100 text-rose-500'],
             ['bg-emerald-100 text-emerald-600'],
-            ['bg-blue-100 text-blue-600'],
+            ['bg-[#fde8d7] text-[#59171b]'],
             ['bg-amber-100 text-amber-600'],
         ];
     @endphp
@@ -90,14 +90,14 @@
             @endif
             <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
-                    <p class="font-bold text-[14.5px] text-[#0f1b4d] truncate">{{ $t->title }}</p>
-                    <span class="pill bg-blue-50 text-blue-600 shrink-0">{{ $t->category }}</span>
+                    <p class="font-bold text-[14.5px] text-[#2d0b0e] truncate">{{ $t->title }}</p>
+                    <span class="pill bg-[#fff3e8] text-[#59171b] shrink-0">{{ $t->category }}</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-0.5" id="taskMeta-{{ $t->id }}">
                     @if($stBadge)<span class="font-bold {{ str_replace('bg-', 'text-', explode(' ', $stBadge[1])[1]) }}">{{ $stBadge[0] }}</span>@else<span>Klik lihat untuk mengerjakan</span>@endif
                 </p>
             </div>
-            <button type="button" onclick="goTask({{ $t->id }})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-blue-600 hover:text-white text-xs font-bold text-[#0f1b4d] transition shrink-0">Lihat</button>
+            <button type="button" onclick="goTask({{ $t->id }})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-[#59171b] hover:text-white text-xs font-bold text-[#2d0b0e] transition shrink-0">Lihat</button>
         </div>
     @empty
         <div class="card p-8 text-center text-sm text-slate-400"><i data-lucide="clipboard-x" class="w-8 h-8 mx-auto mb-2"></i>Belum ada task tersedia.</div>
@@ -105,13 +105,13 @@
 </div>
 
 @if($tasks->count() >= 4)
-    <div class="mt-3 text-center"><a href="{{ route('tasks') }}" class="text-xs font-bold text-blue-600">Lihat semua task →</a></div>
+    <div class="mt-3 text-center"><a href="{{ route('tasks') }}" class="text-xs font-bold text-[#59171b]">Lihat semua task →</a></div>
 @endif
 
 {{-- Aktivitas terbaru --}}
 <div class="flex items-end justify-between mt-7 mb-3">
-    <h2 class="text-lg font-extrabold text-[#0f1b4d]">Aktivitas terbaru</h2>
-    <a href="{{ route('history') }}" class="text-xs font-bold text-blue-600">Lihat semua</a>
+    <h2 class="text-lg font-extrabold text-[#2d0b0e]">Aktivitas terbaru</h2>
+    <a href="{{ route('history') }}" class="text-xs font-bold text-[#59171b]">Lihat semua</a>
 </div>
 <div class="space-y-2.5">
     @forelse($recent as $r)

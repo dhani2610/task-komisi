@@ -3,11 +3,11 @@
 @section('content')
 <a href="{{ route('home') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-500"><i data-lucide="chevron-left" class="w-4 h-4"></i>Kembali</a>
 <p class="label mt-3">Peluang penghasilan</p>
-<h1 class="text-[28px] font-extrabold text-[#0f1b4d] leading-tight">Semua project</h1>
+<h1 class="text-[28px] font-extrabold text-[#2d0b0e] leading-tight">Semua project</h1>
 <p class="text-sm text-slate-500 mt-1">Klik Lihat untuk membuka link project &amp; mengajukan validasi admin.</p>
 
 <div class="space-y-3 mt-5">
-    @php $palette = ['bg-rose-100 text-rose-500', 'bg-emerald-100 text-emerald-600', 'bg-blue-100 text-blue-600', 'bg-amber-100 text-amber-600']; @endphp
+    @php $palette = ['bg-rose-100 text-rose-500', 'bg-emerald-100 text-emerald-600', 'bg-[#fde8d7] text-[#59171b]', 'bg-amber-100 text-amber-600']; @endphp
     @forelse($tasks as $idx => $t)
         @php
             $pal = $palette[$idx % count($palette)];
@@ -21,12 +21,12 @@
                 <div class="w-12 h-12 rounded-2xl {{ $pal }} font-extrabold text-lg grid place-items-center shrink-0">{{ $letter }}</div>
             @endif
             <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2"><p class="font-bold text-[14.5px] text-[#0f1b4d] truncate">{{ $t->title }}</p><span class="pill bg-blue-50 text-blue-600 shrink-0">{{ $t->category }}</span></div>
+                <div class="flex items-center gap-2"><p class="font-bold text-[14.5px] text-[#2d0b0e] truncate">{{ $t->title }}</p><span class="pill bg-[#fff3e8] text-[#59171b] shrink-0">{{ $t->category }}</span></div>
                 <p class="text-xs text-slate-500 mt-0.5" id="taskMeta-{{ $t->id }}">
                     @if($stBadge)<span class="font-bold {{ $stBadge[1] }}">{{ $stBadge[0] }}</span>@else<span>Klik lihat untuk mengerjakan</span>@endif
                 </p>
             </div>
-            <button type="button" onclick="goTask({{ $t->id }})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-blue-600 hover:text-white text-xs font-bold text-[#0f1b4d] transition shrink-0">Lihat</button>
+            <button type="button" onclick="goTask({{ $t->id }})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-[#59171b] hover:text-white text-xs font-bold text-[#2d0b0e] transition shrink-0">Lihat</button>
         </div>
     @empty
         <div class="card p-8 text-center text-sm text-slate-400">Belum ada task tersedia.</div>

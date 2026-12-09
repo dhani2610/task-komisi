@@ -3,7 +3,7 @@
 @section('content')
 <a href="{{ route('home') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-500"><i data-lucide="chevron-left" class="w-4 h-4"></i>Kembali</a>
 <p class="label mt-3">Isi saldo</p>
-<h1 class="text-[28px] font-extrabold text-[#0f1b4d] leading-tight">Topup saldo</h1>
+<h1 class="text-[28px] font-extrabold text-[#2d0b0e] leading-tight">Topup saldo</h1>
 <p class="text-sm text-slate-500 mt-1">Masukkan jumlah topup yang diinginkan.</p>
 
 <form method="POST" action="{{ route('topup.store') }}" class="card p-5 mt-5 space-y-4">
@@ -15,7 +15,7 @@
         <p class="text-[11px] text-slate-400 mt-1">Minimal {{ rupiah($s['min']) }}</p>
         <div class="flex gap-2 mt-2 flex-wrap">
             @foreach([50000, 100000, 250000, 500000] as $q)
-                <button type="button" onclick="const i=document.querySelector('[name=amount]'); i.value={{ $q }}.toLocaleString('id-ID')" class="pill bg-blue-50 text-blue-600 !text-xs !px-3 !py-1.5">{{ number_format($q, 0, ',', '.') }}</button>
+                <button type="button" onclick="const i=document.querySelector('[name=amount]'); i.value={{ $q }}.toLocaleString('id-ID')" class="pill bg-[#fff3e8] text-[#59171b] !text-xs !px-3 !py-1.5">{{ number_format($q, 0, ',', '.') }}</button>
             @endforeach
         </div>
         @error('amount')<p class="text-xs text-rose-500 mt-1">{{ $message }}</p>@enderror

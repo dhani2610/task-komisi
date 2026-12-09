@@ -3,19 +3,19 @@
     <div class="modal-card">
         <div class="flex items-start justify-between">
             <div>
-                <p class="font-extrabold text-[18px] text-[#0f1b4d]">Tarik saldo</p>
+                <p class="font-extrabold text-[18px] text-[#2d0b0e]">Tarik saldo</p>
                 <p class="text-xs text-slate-500 mt-0.5">Dana diproses ke rekening utama kamu.</p>
             </div>
             <button type="button" onclick="closeModal('withdrawModal')" class="w-8 h-8 grid place-items-center rounded-full text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
-        <div class="mt-4 rounded-2xl bg-blue-50/80 p-4 flex items-center justify-between">
+        <div class="mt-4 rounded-2xl bg-[#fff3e8]/80 p-4 flex items-center justify-between">
             <div>
                 <p class="text-[11px] text-slate-500">Saldo tersedia</p>
-                <p class="text-2xl font-extrabold text-blue-600 mt-0.5">{{ rupiah($user->available) }}</p>
+                <p class="text-2xl font-extrabold text-[#59171b] mt-0.5">{{ rupiah($user->available) }}</p>
                 <p class="text-[11px] text-slate-500 mt-1">Tujuan: {{ $user->bank_account_number ? $user->bank_name . ' ' . $user->masked_account : 'Belum diatur' }}</p>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-white text-blue-600 grid place-items-center shadow-sm"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+            <div class="w-10 h-10 rounded-xl bg-white text-[#59171b] grid place-items-center shadow-sm"><i data-lucide="wallet" class="w-5 h-5"></i></div>
         </div>
 
         @if(! $user->bank_account_number)
@@ -38,7 +38,7 @@
                     @endif
                 </div>
                 <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
-                    <span>Biaya admin</span><span class="font-bold text-blue-600">Rp0</span>
+                    <span>Biaya admin</span><span class="font-bold text-[#59171b]">Rp0</span>
                 </div>
                 <button type="submit" class="btn">Ajukan penarikan</button>
                 <p class="text-[11px] text-center text-slate-400">Dana diproses 1-2 hari kerja.</p>
@@ -52,7 +52,7 @@
     <div class="modal-card">
         <div class="flex items-start justify-between">
             <div>
-                <p class="font-extrabold text-[18px] text-[#0f1b4d]">Isi ulang saldo</p>
+                <p class="font-extrabold text-[18px] text-[#2d0b0e]">Isi ulang saldo</p>
                 <p class="text-xs text-slate-500 mt-0.5">Masukkan jumlah topup yang diinginkan.</p>
             </div>
             <button type="button" onclick="closeModal('topupModal')" class="w-8 h-8 grid place-items-center rounded-full text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -65,7 +65,7 @@
                     <input name="amount" data-rupiah inputmode="numeric" required class="inp !pl-11 !font-extrabold" placeholder="100.000"></div>
                 <div class="flex gap-1.5 mt-2 flex-wrap">
                     @foreach([50000, 100000, 250000, 500000] as $q)
-                        <button type="button" onclick="const i=this.closest('form').querySelector('[name=amount]'); i.value=({{ $q }}).toLocaleString('id-ID')" class="pill bg-blue-50 text-blue-600 !text-xs !px-2.5 !py-1">{{ number_format($q, 0, ',', '.') }}</button>
+                        <button type="button" onclick="const i=this.closest('form').querySelector('[name=amount]'); i.value=({{ $q }}).toLocaleString('id-ID')" class="pill bg-[#fff3e8] text-[#59171b] !text-xs !px-2.5 !py-1">{{ number_format($q, 0, ',', '.') }}</button>
                     @endforeach
                 </div>
             </div>

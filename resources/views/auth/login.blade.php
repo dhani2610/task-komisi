@@ -3,7 +3,7 @@
 @section('heading', 'Selamat datang kembali')
 @section('sub', 'Masuk untuk lanjut mengerjakan task & komisi')
 @section('footer')
-    Belum punya akun? <a href="{{ route('register') }}" class="font-bold text-blue-600">Daftar sekarang</a>
+    Belum punya akun? <a href="{{ route('register') }}" class="font-bold text-[#59171b]">Daftar sekarang</a>
 @endsection
 @section('content')
 <form method="POST" action="{{ url('/login') }}" class="space-y-4">
@@ -22,7 +22,7 @@
             <input type="password" name="password" required class="inp" placeholder="••••••••">
             <button type="button" data-toggle-pass class="absolute right-3.5 top-3.5 text-slate-400"><i data-lucide="eye" class="w-[18px] h-[18px]"></i></button></div>
     </div>
-    <label class="flex items-center gap-2 text-sm text-slate-500"><input type="checkbox" name="remember" class="rounded accent-blue-600"> Ingat saya</label>
+    <label class="flex items-center gap-2 text-sm text-slate-500"><input type="checkbox" name="remember" class="rounded accent-[#59171b]"> Ingat saya</label>
     <button class="btn">Masuk</button>
 </form>
 @endsection

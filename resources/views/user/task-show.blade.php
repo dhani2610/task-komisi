@@ -14,8 +14,8 @@
 <a href="{{ route('tasks') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-500"><i data-lucide="chevron-left" class="w-4 h-4"></i>Daftar task</a>
 
 <div class="card p-5 mt-3">
-    <span class="pill bg-blue-50 text-blue-600">{{ $task->category }}</span>
-    <h1 class="text-xl font-extrabold text-[#0f1b4d] leading-snug mt-2">{{ $task->title }}</h1>
+    <span class="pill bg-[#fff3e8] text-[#59171b]">{{ $task->category }}</span>
+    <h1 class="text-xl font-extrabold text-[#2d0b0e] leading-snug mt-2">{{ $task->title }}</h1>
     <div class="text-sm text-slate-500 mt-2 leading-relaxed task-desc">{!! $task->description ?: 'Selesaikan task sesuai link, lalu upload screenshot sebagai bukti.' !!}</div>
     <div class="mt-4 flex items-center justify-between bg-emerald-50 rounded-2xl px-4 py-3">
         <span class="text-xs font-bold text-emerald-700">KOMISI</span>
@@ -37,7 +37,7 @@
 <form method="POST" action="{{ route('tasks.claim', $task) }}" class="card p-5 mt-4 space-y-4">
     @csrf
     <div>
-        <p class="font-extrabold text-[15px] text-[#0f1b4d]">Ajukan klaim komisi</p>
+        <p class="font-extrabold text-[15px] text-[#2d0b0e]">Ajukan klaim komisi</p>
         <p class="text-xs text-slate-500 mt-0.5">Klik tombol di bawah setelah selesai menjalankan task.</p>
     </div>
     <button class="btn">Klaim komisi</button>

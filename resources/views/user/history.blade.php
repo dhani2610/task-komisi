@@ -4,14 +4,14 @@
 <div class="flex items-start justify-between">
     <div>
         <p class="label">Performa akun</p>
-        <h1 class="text-[28px] font-extrabold text-[#0f1b4d] leading-tight">Riwayat aktivitas</h1>
+        <h1 class="text-[28px] font-extrabold text-[#2d0b0e] leading-tight">Riwayat aktivitas</h1>
         <p class="text-sm text-slate-500 mt-1">Pantau semua insentif dan penarikan kamu.</p>
     </div>
     <button type="button" onclick="openModal('termsModal')" class="w-9 h-9 rounded-full bg-white shadow-sm grid place-items-center text-slate-500 mt-2"><i data-lucide="more-horizontal" class="w-5 h-5"></i></button>
 </div>
 
 <div class="grid grid-cols-3 gap-2.5 mt-5">
-    @foreach([['Total diperoleh', $stats['earned'], 'text-blue-600'], ['Total ditarik', $stats['withdrawn'], 'text-[#0f1b4d]'], ['Dalam proses', $stats['process'], 'text-amber-500']] as [$l, $v, $c])
+    @foreach([['Total diperoleh', $stats['earned'], 'text-[#59171b]'], ['Total ditarik', $stats['withdrawn'], 'text-[#2d0b0e]'], ['Dalam proses', $stats['process'], 'text-amber-500']] as [$l, $v, $c])
         <div class="card p-3"><p class="text-[10.5px] text-slate-500 leading-tight">{{ $l }}</p><p class="font-extrabold text-[13px] mt-1.5 {{ $c }}">{{ rupiah($v) }}</p></div>
     @endforeach
 </div>
@@ -26,7 +26,7 @@
 <div class="card mt-3 px-4 py-2.5 flex items-center gap-3">
     <i data-lucide="clock-3" class="w-[18px] h-[18px] text-slate-400"></i>
     <span class="text-sm font-bold text-slate-700 flex-1">Periode</span>
-    <select id="periodeSel" class="text-sm font-bold text-blue-600 bg-transparent outline-none text-right">
+    <select id="periodeSel" class="text-sm font-bold text-[#59171b] bg-transparent outline-none text-right">
         @foreach([1 => 'Hari ini', 7 => '7 Hari Terakhir', 30 => '30 Hari', 0 => 'Semua'] as $v => $l)
             <option value="{{ $v }}" @selected($days === $v)>{{ $l }}</option>
         @endforeach
@@ -36,9 +36,9 @@
 <div id="txList" class="space-y-3 mt-3 min-h-[120px]"></div>
 <div id="txPager" class="mt-4 flex justify-between text-sm font-bold"></div>
 
-<div class="mt-4 rounded-[22px] border border-blue-100 bg-blue-50/60 p-4 flex gap-3">
-    <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 grid place-items-center shrink-0"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
-    <div><p class="font-bold text-sm text-[#0f1b4d]">Tips performa</p><p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Selesaikan tugas secara konsisten untuk menjaga Skor Kredit {{ $user->credit_score }} kamu tetap prima.</p></div>
+<div class="mt-4 rounded-[22px] border border-[#f5d0b5] bg-[#fff3e8]/60 p-4 flex gap-3">
+    <div class="w-11 h-11 rounded-xl bg-[#fde8d7] text-[#59171b] grid place-items-center shrink-0"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+    <div><p class="font-bold text-sm text-[#2d0b0e]">Tips performa</p><p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Selesaikan tugas secara konsisten untuk menjaga Skor Kredit {{ $user->credit_score }} kamu tetap prima.</p></div>
 </div>
 
 @push('scripts')
@@ -77,8 +77,8 @@
         }).join('');
 
         document.getElementById('txPager').innerHTML = `
-            ${data.page > 1 ? `<button type="button" onclick="loadHistory(${data.page - 1})" class="text-blue-600">← Sebelumnya</button>` : '<span></span>'}
-            ${data.page < data.last_page ? `<button type="button" onclick="loadHistory(${data.page + 1})" class="text-blue-600">Berikutnya →</button>` : '<span></span>'}
+            ${data.page > 1 ? `<button type="button" onclick="loadHistory(${data.page - 1})" class="text-[#59171b]">← Sebelumnya</button>` : '<span></span>'}
+            ${data.page < data.last_page ? `<button type="button" onclick="loadHistory(${data.page + 1})" class="text-[#59171b]">Berikutnya →</button>` : '<span></span>'}
         `;
         lucide.createIcons();
     }

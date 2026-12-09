@@ -3,7 +3,7 @@
 @section('heading', 'Buat akun baru')
 @section('sub', 'Daftar gratis dan mulai dapat komisi dari task')
 @section('footer')
-    Sudah punya akun? <a href="{{ route('login') }}" class="font-bold text-blue-600">Masuk</a>
+    Sudah punya akun? <a href="{{ route('login') }}" class="font-bold text-[#59171b]">Masuk</a>
 @endsection
 @section('content')
 <form method="POST" action="{{ route('register') }}" class="space-y-4">

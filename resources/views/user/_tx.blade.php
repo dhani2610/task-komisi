@@ -1,6 +1,6 @@
 @php
     $st = ['success' => ['Sukses', 'bg-emerald-50 text-emerald-600'], 'failed' => ['Gagal', 'bg-rose-50 text-rose-500'], 'pending' => ['Proses', 'bg-amber-50 text-amber-600']][$t->status];
-    $ic = $t->status === 'failed' ? ['x', 'bg-rose-50 text-rose-500'] : ($t->status === 'pending' ? ['clock-3', 'bg-amber-50 text-amber-500'] : [['withdrawal' => 'arrow-up-right', 'topup' => 'arrow-down-left', 'task' => 'badge-check'][$t->type], 'bg-blue-50 text-blue-600']);
+    $ic = $t->status === 'failed' ? ['x', 'bg-rose-50 text-rose-500'] : ($t->status === 'pending' ? ['clock-3', 'bg-amber-50 text-amber-500'] : [['withdrawal' => 'arrow-up-right', 'topup' => 'arrow-down-left', 'task' => 'badge-check'][$t->type], 'bg-[#fff3e8] text-[#59171b]']);
     $neg = $t->amount < 0;
 @endphp
 <div class="card p-4 fade-up">

@@ -45,7 +45,7 @@
 <div class="app pb-28">
     <header class="sticky top-0 z-30 bg-white/90 backdrop-blur px-5 py-3.5 flex items-center gap-3 border-b border-slate-100">
         <div class="relative">
-            <div class="w-11 h-11 rounded-full bg-blue-100 text-blue-700 font-bold grid place-items-center">{{ $user->initials }}</div>
+            <div class="w-11 h-11 rounded-full bg-[#fde8d7] text-[#59171b] font-bold grid place-items-center">{{ $user->initials }}</div>
             <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white"></span>
         </div>
         <div class="flex-1 min-w-0">
@@ -79,19 +79,19 @@
         <div class="modal-card">
             <div class="flex items-start justify-between">
                 <div>
-                    <p class="font-extrabold text-[17px] text-[#0f1b4d]">Notifikasi</p>
+                    <p class="font-extrabold text-[17px] text-[#2d0b0e]">Notifikasi</p>
                     <p class="text-xs text-slate-500">Kelola pengaturan dengan aman di sini.</p>
                 </div>
                 <button type="button" onclick="closeModal('notifModal')" class="w-8 h-8 grid place-items-center rounded-full text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div id="pushBox" class="hidden mt-4 rounded-2xl bg-blue-600 text-white p-3.5 flex items-center gap-3">
+            <div id="pushBox" class="hidden mt-4 rounded-2xl bg-[#59171b] text-white p-3.5 flex items-center gap-3">
                 <i data-lucide="smartphone-nfc" class="w-6 h-6 shrink-0"></i>
                 <p class="text-xs flex-1 leading-snug" id="pushTxt">Aktifkan push notification agar info penarikan, topup & task masuk ke HP kamu.</p>
-                <button type="button" id="pushBtn" class="bg-white text-blue-700 text-xs font-bold rounded-full px-3.5 py-2 shrink-0">Aktifkan</button>
+                <button type="button" id="pushBtn" class="bg-white text-[#59171b] text-xs font-bold rounded-full px-3.5 py-2 shrink-0">Aktifkan</button>
             </div>
             <div id="notifList" class="mt-4 space-y-2.5">
                 @forelse($notices as $n)
-                    @php $c = ['success' => ['bg-emerald-50 border-emerald-100', 'bg-emerald-100 text-emerald-600', 'check'], 'failed' => ['bg-rose-50 border-rose-100', 'bg-rose-100 text-rose-500', 'x'], 'info' => ['bg-blue-50 border-blue-100', 'bg-blue-100 text-blue-600', 'gift']][$n->type]; @endphp
+                    @php $c = ['success' => ['bg-emerald-50 border-emerald-100', 'bg-emerald-100 text-emerald-600', 'check'], 'failed' => ['bg-rose-50 border-rose-100', 'bg-rose-100 text-rose-500', 'x'], 'info' => ['bg-[#fff3e8] border-[#f5d0b5]', 'bg-[#fde8d7] text-[#59171b]', 'gift']][$n->type]; @endphp
                     <div class="flex gap-3 p-3.5 rounded-2xl border {{ $c[0] }}">
                         <div class="w-9 h-9 shrink-0 rounded-full grid place-items-center {{ $c[1] }}"><i data-lucide="{{ $c[2] }}" class="w-4 h-4"></i></div>
                         <div class="min-w-0">
@@ -111,18 +111,18 @@
     <div id="termsModal" class="modal-bg" onclick="if(event.target===this) closeModal('termsModal')">
         <div class="modal-card">
             <div class="flex items-start justify-between">
-                <div><p class="font-extrabold text-[17px] text-[#0f1b4d]">Ketentuan layanan</p><p class="text-xs text-slate-500">Kelola pengaturan dengan aman di sini.</p></div>
+                <div><p class="font-extrabold text-[17px] text-[#2d0b0e]">Ketentuan layanan</p><p class="text-xs text-slate-500">Kelola pengaturan dengan aman di sini.</p></div>
                 <button type="button" onclick="closeModal('termsModal')" class="w-8 h-8 grid place-items-center rounded-full bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
             <div class="mt-4 rounded-2xl bg-slate-50 p-4">
-                <p class="font-bold text-sm text-[#0f1b4d]">Transparan sejak awal</p>
+                <p class="font-bold text-sm text-[#2d0b0e]">Transparan sejak awal</p>
                 <p class="text-xs text-slate-500 mt-1 leading-relaxed">{{ site_name() }} membantu kamu mengelola tugas dan mencatat komisi secara rapi.</p>
             </div>
             <ul class="mt-4 space-y-3 text-[13px] text-slate-600">
-                <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>Komisi dihitung setelah tugas dan bukti screenshot terverifikasi.</li>
-                <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>Penarikan diproses sesuai rekening yang terdaftar di akunmu.</li>
-                <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>Jaga kerahasiaan PIN penarikan dan password akun.</li>
-                <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>Hubungi CS jika menemukan aktivitas atau kendala yang tidak dikenal.</li>
+                <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-[#59171b] shrink-0 mt-0.5"></i>Komisi dihitung setelah tugas dan bukti screenshot terverifikasi.</li>
+                <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-[#59171b] shrink-0 mt-0.5"></i>Penarikan diproses sesuai rekening yang terdaftar di akunmu.</li>
+                <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-[#59171b] shrink-0 mt-0.5"></i>Jaga kerahasiaan PIN penarikan dan password akun.</li>
+                <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-[#59171b] shrink-0 mt-0.5"></i>Hubungi CS jika menemukan aktivitas atau kendala yang tidak dikenal.</li>
             </ul>
         </div>
     </div>
@@ -183,7 +183,7 @@
         const styleMap = {
             success: ['bg-emerald-50 border-emerald-100', 'bg-emerald-100 text-emerald-600', 'check'],
             failed: ['bg-rose-50 border-rose-100', 'bg-rose-100 text-rose-500', 'x'],
-            info: ['bg-blue-50 border-blue-100', 'bg-blue-100 text-blue-600', 'gift']
+            info: ['bg-[#fff3e8] border-[#f5d0b5]', 'bg-[#fde8d7] text-[#59171b]', 'gift']
         };
 
         async function checkNotices() {
