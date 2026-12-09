@@ -6,7 +6,7 @@
     <div class="panel p-6 xl:col-span-2 space-y-6">
         <div class="pb-5 border-b border-slate-100 space-y-3">
             <div>
-                <p class="font-extrabold text-[#0f1b4d] text-lg">Identitas Website</p>
+                <p class="font-extrabold text-[#2d0b0e] text-lg">Identitas Website</p>
                 <p class="text-xs text-slate-500">Ubah nama web, logo, dan favicon yang tampil di browser & aplikasi.</p>
             </div>
             <div><label class="text-xs font-bold text-slate-500">Nama website</label><input name="site_name" value="{{ old('site_name', $s['site_name'] ?: config('app.name')) }}" required class="fld mt-1" placeholder="Komisi Task"></div>
@@ -24,7 +24,7 @@
             </div>
         </div>
         <div>
-            <p class="font-extrabold text-[#0f1b4d] text-lg">Metode pembayaran topup</p>
+            <p class="font-extrabold text-[#2d0b0e] text-lg">Metode pembayaran topup</p>
             <p class="text-xs text-slate-500">User akan melihat tujuan transfer sesuai pilihan di bawah.</p>
         </div>
         @php $m = old('topup_method', $s['topup_method'] ?? 'bank'); @endphp
@@ -32,8 +32,8 @@
             @foreach(['bank' => ['Rekening Bank', 'landmark'], 'qris' => ['QRIS', 'qr-code']] as $v => [$l, $ic])
                 <label class="cursor-pointer">
                     <input type="radio" name="topup_method" value="{{ $v }}" class="peer hidden" @checked($m === $v) onchange="sw()">
-                    <div class="rounded-2xl border-2 border-slate-100 p-4 flex items-center gap-3 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition">
-                        <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 grid place-items-center"><i data-lucide="{{ $ic }}" class="w-5 h-5"></i></div>
+                    <div class="rounded-2xl border-2 border-slate-100 p-4 flex items-center gap-3 peer-checked:border-blue-500 peer-checked:bg-[#fff3e8] transition">
+                        <div class="w-11 h-11 rounded-xl bg-[#fde8d7] text-[#59171b] grid place-items-center"><i data-lucide="{{ $ic }}" class="w-5 h-5"></i></div>
                         <p class="font-bold">{{ $l }}</p>
                     </div>
                 </label>
@@ -66,9 +66,9 @@
     </div>
 
     <div class="panel p-6 h-fit">
-        <p class="font-extrabold text-[#0f1b4d]">Tampilan di user</p>
+        <p class="font-extrabold text-[#2d0b0e]">Tampilan di user</p>
         <p class="text-xs text-slate-500 mb-4">Contoh informasi yang dilihat user saat topup.</p>
-        <div id="pv-bank" class="rounded-2xl bg-blue-50 p-4"><p class="text-xs text-slate-500">Bank</p><p class="font-extrabold text-lg text-[#0f1b4d]">{{ $s['bank_name'] ?: '-' }}</p><p class="text-xs text-slate-500 mt-2">Nomor rekening</p><p class="font-extrabold text-xl tracking-wider text-blue-700">{{ $s['bank_account_number'] ?: '-' }}</p><p class="text-xs text-slate-500 mt-2">Atas nama</p><p class="font-bold">{{ $s['bank_account_name'] ?: '-' }}</p></div>
+        <div id="pv-bank" class="rounded-2xl bg-[#fff3e8] p-4"><p class="text-xs text-slate-500">Bank</p><p class="font-extrabold text-lg text-[#2d0b0e]">{{ $s['bank_name'] ?: '-' }}</p><p class="text-xs text-slate-500 mt-2">Nomor rekening</p><p class="font-extrabold text-xl tracking-wider text-[#59171b]">{{ $s['bank_account_number'] ?: '-' }}</p><p class="text-xs text-slate-500 mt-2">Atas nama</p><p class="font-bold">{{ $s['bank_account_name'] ?: '-' }}</p></div>
         <div id="pv-qris" class="text-center">@if($s['qris_url'])<img src="{{ $s['qris_url'] }}" class="mx-auto max-h-72 rounded-2xl border">@else<p class="text-sm text-slate-400">QRIS belum diupload.</p>@endif</div>
     </div>
 </form>

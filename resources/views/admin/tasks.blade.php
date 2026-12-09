@@ -12,7 +12,7 @@
 @section('content')
 <div class="panel">
     <div class="p-5 flex flex-wrap items-center gap-3 justify-between">
-        <div><p class="font-extrabold text-[#0f1b4d]">Daftar task</p><p class="text-xs text-slate-500">Atur task, komisi, dan link tujuan redirect yang tampil di user.</p></div>
+        <div><p class="font-extrabold text-[#2d0b0e]">Daftar task</p><p class="text-xs text-slate-500">Atur task, komisi, dan link tujuan redirect yang tampil di user.</p></div>
         <button type="button" class="abtn abtn-primary" onclick="openTaskModal()"><i data-lucide="plus" class="w-4 h-4"></i>Tambah task</button>
     </div>
     <table id="tbl" class="display"><thead><tr><th>#</th><th>Task</th><th>Redirect ke</th><th>Komisi</th><th>Status</th><th>Klaim</th><th>Aksi</th></tr></thead></table>
@@ -23,7 +23,7 @@
     const dt = makeTable('#tbl', '{{ route('admin.tasks.data') }}', [
         { data: 'id', render: v => '#' + v },
         { data: 'title', render: (v, t, r) => `<div class="flex items-center gap-3">${r.logo ? `<img src="${esc(r.logo)}" class="w-9 h-9 object-contain shrink-0">` : ''}<div class="min-w-0"><p class="font-bold max-w-[230px] truncate">${esc(v)}</p><span class="badge badge-blue mt-1">${esc(r.category)}</span></div></div>` },
-        { data: 'url', render: v => `<a href="${esc(v)}" target="_blank" rel="noopener" class="text-blue-600 text-xs break-all inline-block max-w-[220px]">${esc(v)}</a>` },
+        { data: 'url', render: v => `<a href="${esc(v)}" target="_blank" rel="noopener" class="text-[#59171b] text-xs break-all inline-block max-w-[220px]">${esc(v)}</a>` },
         { data: 'commission', render: v => `<span class="font-extrabold text-emerald-600">${esc(v)}</span>` },
         { data: 'is_active', render: v => v ? '<span class="badge badge-emerald">Aktif</span>' : '<span class="badge badge-slate">Nonaktif</span>' },
         { data: 'claims', orderable: false },
@@ -39,7 +39,7 @@
     async function openTaskModal(id = null) {
         const t = id ? R[id] : { title: '', description: '', url: '', commission_raw: '', category: 'Marketplace', is_active: true };
         const { isConfirmed, value } = await Swal.fire({
-            title: id ? 'Edit task' : 'Tambah task', showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal', confirmButtonColor: '#2563eb', width: 640,
+            title: id ? 'Edit task' : 'Tambah task', showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal', confirmButtonColor: '#59171b', width: 640,
             html: `<div class="space-y-3">
                 <div><label class="text-xs font-bold text-slate-500">Judul task</label><input id="f_title" class="fld mt-1" value="${esc(t.title)}"></div>
                 <div><label class="text-xs font-bold text-slate-500 mb-1 block">Deskripsi / langkah</label><textarea id="f_desc"></textarea></div>

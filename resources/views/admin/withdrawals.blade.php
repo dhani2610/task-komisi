@@ -3,7 +3,7 @@
 @section('content')
 <div class="panel">
     <div class="p-5 flex flex-wrap items-center gap-3 justify-between">
-        <div><p class="font-extrabold text-[#0f1b4d]">Pengajuan penarikan</p><p class="text-xs text-slate-500">Cek saldo user cukup atau tidak. Bukti transfer saat approve bersifat opsional.</p></div>
+        <div><p class="font-extrabold text-[#2d0b0e]">Pengajuan penarikan</p><p class="text-xs text-slate-500">Cek saldo user cukup atau tidak. Bukti transfer saat approve bersifat opsional.</p></div>
         <select data-filter="status" class="fld !w-auto"><option value="">Semua status</option><option value="pending" selected>Menunggu</option><option value="approved">Disetujui</option><option value="rejected">Ditolak</option></select>
     </div>
     <table id="tbl" class="display"><thead><tr><th>#</th><th>User</th><th>Nominal</th><th>Saldo user</th><th>Rekening tujuan</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead></table>

@@ -15,21 +15,21 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @stack('head')
     <style>
-        body { background: #f1f5fb; }
-        .side-link { display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; font-size:14px; font-weight:600; color:#a9b8e6; transition:.15s; }
+        body { background: #fdf6f0; }
+        .side-link { display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; font-size:14px; font-weight:600; color:#f3c6ae; transition:.15s; }
         .side-link:hover { background: rgba(255,255,255,.07); color:#fff; }
-        .side-link.on { background: linear-gradient(135deg,#3b82f6,#2563eb); color:#fff; box-shadow:0 8px 20px rgba(37,99,235,.4); }
+        .side-link.on { background: linear-gradient(135deg,#84262c,#59171b); color:#fff; box-shadow:0 8px 20px rgba(37,99,235,.4); }
         .panel { background:#fff; border-radius:22px; box-shadow:0 4px 24px rgba(30,64,175,.06); border:1px solid #eef2f9; }
         .badge { display:inline-block; font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap; }
         .badge-emerald{background:#dcfce7;color:#15803d} .badge-amber{background:#fef3c7;color:#b45309}
-        .badge-rose{background:#ffe4e6;color:#be123c} .badge-slate{background:#f1f5f9;color:#475569} .badge-blue{background:#dbeafe;color:#1d4ed8}
+        .badge-rose{background:#ffe4e6;color:#be123c} .badge-slate{background:#f1f5f9;color:#475569} .badge-blue{background:#dbeafe;color:#59171b}
         .abtn { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; padding:7px 12px; border-radius:10px; transition:.15s; cursor:pointer; white-space:nowrap; }
         .abtn:hover { filter:brightness(.95); transform:translateY(-1px); }
         .abtn-ok{background:#dcfce7;color:#15803d} .abtn-no{background:#ffe4e6;color:#be123c}
-        .abtn-info{background:#dbeafe;color:#1d4ed8} .abtn-gray{background:#f1f5f9;color:#475569}
-        .abtn-primary{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;padding:10px 16px;font-size:13px;box-shadow:0 6px 16px rgba(37,99,235,.3)}
+        .abtn-info{background:#dbeafe;color:#59171b} .abtn-gray{background:#f1f5f9;color:#475569}
+        .abtn-primary{background:linear-gradient(135deg,#84262c,#59171b);color:#fff;padding:10px 16px;font-size:13px;box-shadow:0 6px 16px rgba(37,99,235,.3)}
         .fld { width:100%; border:1.5px solid #e2e8f0; border-radius:12px; padding:10px 12px; font-size:14px; outline:none; background:#fff; }
-        .fld:focus { border-color:#2563eb; box-shadow:0 0 0 4px rgba(37,99,235,.1); }
+        .fld:focus { border-color:#59171b; box-shadow:0 0 0 4px rgba(37,99,235,.1); }
         /* DataTables */
         .dt-container { font-size: 13.5px; }
         table.dataTable { border-collapse: separate !important; border-spacing: 0; width: 100% !important; }
@@ -38,7 +38,7 @@
         table.dataTable tbody tr:hover td { background:#fafcff; }
         table.dataTable.no-footer { border-bottom: none !important; }
         .dt-container .dt-search input, .dt-container .dt-length select { border:1.5px solid #e2e8f0 !important; border-radius:10px; padding:6px 10px; outline:none; background:#fff; }
-        .dt-container .dt-paging .dt-paging-button.current { background:#2563eb !important; color:#fff !important; border:none !important; border-radius:10px; }
+        .dt-container .dt-paging .dt-paging-button.current { background:#59171b !important; color:#fff !important; border:none !important; border-radius:10px; }
         .dt-container .dt-paging .dt-paging-button { border-radius:10px !important; }
         .dt-container .dt-scroll-body { border-bottom: none !important; }
         .dt-container .dt-layout-row { padding: 0 16px; margin: 10px 0 !important; }
@@ -67,12 +67,12 @@
     ];
 @endphp
 <div id="backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
-<aside id="sidebar" class="fixed inset-y-0 left-0 w-[268px] z-50 bg-gradient-to-b from-[#0f1b4d] to-[#0a1237] text-white flex flex-col p-5 -translate-x-full lg:translate-x-0 transition-transform duration-300">
+<aside id="sidebar" class="fixed inset-y-0 left-0 w-[268px] z-50 bg-gradient-to-b from-[#2d0b0e] to-[#3d0f12] text-white flex flex-col p-5 -translate-x-full lg:translate-x-0 transition-transform duration-300">
     <div class="flex items-center gap-3 px-1 mb-8">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-400 to-blue-600 grid place-items-center shadow-lg shadow-blue-500/40 overflow-hidden shrink-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#84262c] to-[#59171b] grid place-items-center shadow-lg shadow-[#59171b]/40 overflow-hidden shrink-0">
             @if(site_logo())<img src="{{ site_logo() }}" class="w-full h-full object-cover">@else<i data-lucide="wallet-cards" class="w-6 h-6"></i>@endif
         </div>
-        <div><p class="font-extrabold text-[17px] leading-none truncate max-w-[160px]">{{ site_name() }}</p><p class="text-[11px] text-blue-300 mt-1 uppercase tracking-wider">{{ $me->isSuperadmin() ? 'Super Admin' : 'Admin' }}</p></div>
+        <div><p class="font-extrabold text-[17px] leading-none truncate max-w-[160px]">{{ site_name() }}</p><p class="text-[11px] text-[#fed7b8] mt-1 uppercase tracking-wider">{{ $me->isSuperadmin() ? 'Super Admin' : 'Admin' }}</p></div>
     </div>
     <nav class="space-y-1.5 flex-1 overflow-y-auto">
         @foreach($menu as [$r, $l, $ic, $role])
@@ -89,10 +89,10 @@
 <div class="lg:pl-[268px] min-h-screen">
     <header class="sticky top-0 z-30 bg-white/85 backdrop-blur border-b border-slate-100 px-4 sm:px-8 h-[68px] flex items-center gap-3">
         <button id="menuBtn" class="lg:hidden w-10 h-10 grid place-items-center rounded-xl bg-slate-100"><i data-lucide="menu" class="w-5 h-5"></i></button>
-        <div class="flex-1 min-w-0"><h1 class="font-extrabold text-lg sm:text-xl text-[#0f1b4d] truncate">@yield('title')</h1></div>
+        <div class="flex-1 min-w-0"><h1 class="font-extrabold text-lg sm:text-xl text-[#2d0b0e] truncate">@yield('title')</h1></div>
         <button type="button" onclick="openAdminProfile()" class="flex items-center gap-3 rounded-2xl px-2.5 py-1.5 hover:bg-slate-100 transition text-left" title="Edit Profil & Password">
             <div class="text-right hidden sm:block"><p id="admName" class="text-sm font-bold leading-tight">{{ $me->name }}</p><p class="text-[11px] text-slate-500 capitalize">{{ $me->role }}</p></div>
-            <div id="admInit" class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 font-bold grid place-items-center">{{ $me->initials }}</div>
+            <div id="admInit" class="w-10 h-10 rounded-full bg-[#fde8d7] text-[#59171b] font-bold grid place-items-center">{{ $me->initials }}</div>
         </button>
     </header>
     <main class="p-4 sm:p-8">
@@ -153,7 +153,7 @@
     }
 
     async function confirmPost(title, text, url, dt, btn = 'Ya, setujui') {
-        const c = await Swal.fire({ title, text, icon: 'question', showCancelButton: true, confirmButtonText: btn, cancelButtonText: 'Batal', confirmButtonColor: '#2563eb' });
+        const c = await Swal.fire({ title, text, icon: 'question', showCancelButton: true, confirmButtonText: btn, cancelButtonText: 'Batal', confirmButtonColor: '#59171b' });
         if (!c.isConfirmed) return;
         const r = await api(url); toast(r.message, r.ok); if (r.ok) dt.ajax.reload(null, false);
     }
@@ -169,14 +169,14 @@
     const ME = @json(['name' => $me->name, 'phone' => $me->phone]);
     function openAdminProfile() {
         Swal.fire({
-            title: 'Profil & Password', width: 480, showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal', confirmButtonColor: '#2563eb',
+            title: 'Profil & Password', width: 480, showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal', confirmButtonColor: '#59171b',
             html: `<div class="space-y-3 text-sm">
                 <div class="grid grid-cols-2 gap-3">
                     <div><label class="text-xs font-bold text-slate-500">Nama lengkap</label><input id="ap_name" class="fld mt-1" value="${esc(ME.name)}"></div>
                     <div><label class="text-xs font-bold text-slate-500">No. HP</label><input id="ap_phone" class="fld mt-1" value="${esc(ME.phone)}"></div>
                 </div>
                 <div class="pt-2 border-t border-slate-100">
-                    <p class="text-xs font-bold text-blue-600 mb-2">Ganti Password (opsional)</p>
+                    <p class="text-xs font-bold text-[#59171b] mb-2">Ganti Password (opsional)</p>
                     <input id="ap_cur" type="password" class="fld mb-2" placeholder="Password saat ini">
                     <div class="grid grid-cols-2 gap-2">
                         <input id="ap_new" type="password" class="fld" placeholder="Password baru">
@@ -203,7 +203,7 @@
     function openNotify(userId = '', userName = '', type = 'info', title = '', message = '') {
         let ts = null;
         Swal.fire({
-            title: 'Kirim notifikasi', width: 480, showCancelButton: true, confirmButtonText: 'Kirim', cancelButtonText: 'Batal', confirmButtonColor: '#2563eb',
+            title: 'Kirim notifikasi', width: 480, showCancelButton: true, confirmButtonText: 'Kirim', cancelButtonText: 'Batal', confirmButtonColor: '#59171b',
             html: `<div class="space-y-3 text-sm">
                 <div><label class="text-xs font-bold text-slate-500">Tujuan (terkirim ke Web & Push)</label>
                 <select id="n_uid" data-no-ts class="mt-1"></select></div>
@@ -236,7 +236,7 @@
                     },
                     render: {
                         option: (d, e) => `<div class="py-1"><div class="font-bold text-slate-800">${d.id !== 'all' ? '#' + e(d.member_code) + ' · ' : ''}${e(d.name)}</div><div class="text-xs text-slate-400">${e(d.phone || '')}</div></div>`,
-                        item: (d, e) => `<div>${d.id !== 'all' ? '<span class="font-mono font-bold text-blue-600">#' + e(d.member_code) + '</span> · ' : ''}${e(d.name)}</div>`
+                        item: (d, e) => `<div>${d.id !== 'all' ? '<span class="font-mono font-bold text-[#59171b]">#' + e(d.member_code) + '</span> · ' : ''}${e(d.name)}</div>`
                     }
                 });
             },

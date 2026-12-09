@@ -3,7 +3,7 @@
 @section('content')
 <div class="panel">
     <div class="p-5 flex flex-wrap items-center gap-3 justify-between">
-        <div><p class="font-extrabold text-[#0f1b4d]">Slider Beranda User</p><p class="text-xs text-slate-500">Atur banner promo yang tampil bergantian di halaman Beranda user.</p></div>
+        <div><p class="font-extrabold text-[#2d0b0e]">Slider Beranda User</p><p class="text-xs text-slate-500">Atur banner promo yang tampil bergantian di halaman Beranda user.</p></div>
         <button type="button" class="abtn abtn-primary" onclick="openSliderModal()"><i data-lucide="plus" class="w-4 h-4"></i>Tambah slider</button>
     </div>
     <table id="tbl" class="display"><thead><tr><th>Urutan</th><th>Judul &amp; Badge</th><th>Subjudul</th><th>Gambar</th><th>Status</th><th>Aksi</th></tr></thead></table>
@@ -25,7 +25,7 @@
     async function openSliderModal(id = null) {
         const s = id ? R[id] : { badge: 'PROMO', title: '', subtitle: '', sort_order: 0, is_active: true };
         const { isConfirmed, value } = await Swal.fire({
-            title: id ? 'Edit slider' : 'Tambah slider', showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal', confirmButtonColor: '#2563eb', width: 520,
+            title: id ? 'Edit slider' : 'Tambah slider', showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal', confirmButtonColor: '#59171b', width: 520,
             html: `<div class="space-y-3">
                 <div class="grid grid-cols-3 gap-3">
                     <div class="col-span-2"><label class="text-xs font-bold text-slate-500">Badge kecil</label><input id="s_badge" class="fld mt-1" value="${esc(s.badge)}" placeholder="PROMO AKHIR PEKAN"></div>

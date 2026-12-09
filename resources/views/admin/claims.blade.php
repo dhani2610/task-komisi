@@ -3,7 +3,7 @@
 @section('content')
 <div class="panel">
     <div class="p-5 flex flex-wrap items-center gap-3 justify-between">
-        <div><p class="font-extrabold text-[#0f1b4d]">Klaim task user</p><p class="text-xs text-slate-500">Validasi pengajuan klaim task agar komisi masuk ke saldo user.</p></div>
+        <div><p class="font-extrabold text-[#2d0b0e]">Klaim task user</p><p class="text-xs text-slate-500">Validasi pengajuan klaim task agar komisi masuk ke saldo user.</p></div>
         <select data-filter="status" class="fld !w-auto"><option value="">Semua status</option><option value="pending" selected>Menunggu</option><option value="approved">Valid</option><option value="rejected">Ditolak</option></select>
     </div>
     <table id="tbl" class="display"><thead><tr><th>#</th><th>User</th><th>Task</th><th>Komisi</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead></table>
@@ -14,7 +14,7 @@
     const dt = makeTable('#tbl', '{{ route('admin.claims.data') }}', [
         { data: 'id', render: v => '#' + v },
         { data: 'user', orderable: false, render: (v, t, r) => `<p class="font-bold">${esc(v)}</p><p class="text-xs text-slate-400">${esc(r.phone || '-')}</p>` },
-        { data: 'task', orderable: false, render: (v, t, r) => `<p class="font-semibold max-w-[220px]">${esc(v)}</p><a href="${esc(r.url)}" target="_blank" rel="noopener" class="text-xs text-blue-500 inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i>Link task</a>` },
+        { data: 'task', orderable: false, render: (v, t, r) => `<p class="font-semibold max-w-[220px]">${esc(v)}</p><a href="${esc(r.url)}" target="_blank" rel="noopener" class="text-xs text-[#7c2228] inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i>Link task</a>` },
         { data: 'commission', render: v => `<span class="font-extrabold text-emerald-600">${esc(v)}</span>` },
         { data: 'date' },
         { data: 'status', render: (v, t, r) => (v === 'approved' ? '<span class="badge badge-emerald">Valid</span>' : badge(v)) + (r.note ? `<p class="text-[11px] text-rose-500 mt-1 max-w-[180px]">${esc(r.note)}</p>` : '') },

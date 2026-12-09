@@ -3,7 +3,7 @@
 @section('content')
 <div class="panel">
     <div class="p-5 flex flex-wrap items-center gap-3 justify-between">
-        <div><p class="font-extrabold text-[#0f1b4d]">Semua akun</p><p class="text-xs text-slate-500">Edit data, nonaktifkan akun agar tidak bisa login, atau hapus akun.</p></div>
+        <div><p class="font-extrabold text-[#2d0b0e]">Semua akun</p><p class="text-xs text-slate-500">Edit data, nonaktifkan akun agar tidak bisa login, atau hapus akun.</p></div>
         <div class="flex flex-wrap gap-2">
             <select data-filter="role" class="fld !w-auto"><option value="">Semua role</option><option value="user">User</option><option value="superadmin">Superadmin</option></select>
             <select data-filter="status" class="fld !w-auto"><option value="">Semua status</option><option value="active">Aktif</option><option value="suspended">Ditangguhkan</option><option value="blocked">Diblokir / Nonaktif</option></select>
@@ -18,8 +18,8 @@
     const roleBadge = { user: 'badge-slate', admin: 'badge-blue', superadmin: 'badge-amber' };
     const tierBadge = { Bronze: 'bg-orange-50 text-orange-600', Silver: 'bg-slate-100 text-slate-600', Gold: 'bg-amber-50 text-amber-600', Platinum: 'bg-indigo-50 text-indigo-600' };
     const dt = makeTable('#tbl', '{{ route('admin.users.data') }}', [
-        { data: 'id', render: (v, t, r) => `<span class="font-mono text-xs font-bold text-blue-600">#${esc(r.member_code)}</span>` },
-        { data: 'name', render: (v, t, r) => `<div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold grid place-items-center text-xs shrink-0">${esc(r.initials)}</div>
+        { data: 'id', render: (v, t, r) => `<span class="font-mono text-xs font-bold text-[#59171b]">#${esc(r.member_code)}</span>` },
+        { data: 'name', render: (v, t, r) => `<div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-[#fde8d7] text-[#59171b] font-bold grid place-items-center text-xs shrink-0">${esc(r.initials)}</div>
             <div><p class="font-bold">${esc(v)} ${r.role === 'user' ? `<span class="badge ${tierBadge[r.tier] || 'badge-slate'} ml-1">${esc(r.tier)}</span>` : ''}</p><p class="text-xs text-slate-400">${esc(r.phone || '-')}</p></div></div>` },
         { data: 'phone', render: v => esc(v || '-') },
         { data: 'role', render: v => `<span class="badge ${roleBadge[v]} capitalize">${v}</span>` },
@@ -72,7 +72,7 @@
         const opt = (arr, cur) => arr.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`).join('');
         const fmtRp = v => { const d = String(v ?? '').replace(/\D/g, ''); return d ? Number(d).toLocaleString('id-ID') : ''; };
         const { isConfirmed, value } = await Swal.fire({
-            title: id ? 'Edit akun' : 'Tambah akun', showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal', confirmButtonColor: '#2563eb', width: 520,
+            title: id ? 'Edit akun' : 'Tambah akun', showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal', confirmButtonColor: '#59171b', width: 520,
             html: `<div class="space-y-3">
                 <div class="grid grid-cols-2 gap-3">
                     <div><label class="text-xs font-bold text-slate-500">Nama</label><input id="u_name" class="fld mt-1" value="${esc(u.name)}"></div>

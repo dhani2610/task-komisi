@@ -4,7 +4,7 @@
 <div class="panel">
     <div class="p-5 flex flex-wrap items-center gap-3 justify-between">
         <div>
-            <p class="font-extrabold text-[#0f1b4d]">Riwayat Kurangi Saldo Manual</p>
+            <p class="font-extrabold text-[#2d0b0e]">Riwayat Kurangi Saldo Manual</p>
             <p class="text-xs text-slate-500">Kurangi saldo member secara langsung. Tidak tercatat di riwayat maupun notifikasi member.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -67,7 +67,7 @@
                     },
                     render: {
                         option: (d, e) => `<div class="py-1"><div class="font-bold text-slate-800">#${e(d.member_code)} · ${e(d.name)}</div><div class="text-xs text-slate-400">${e(d.phone || '-')} · Saldo: Rp ${Number(d.balance || 0).toLocaleString('id-ID')}</div></div>`,
-                        item: (d, e) => `<div><span class="font-mono font-bold text-blue-600">#${e(d.member_code)}</span> · ${e(d.name)} <span class="text-slate-400 text-xs">(Rp ${Number(d.balance || 0).toLocaleString('id-ID')})</span></div>`
+                        item: (d, e) => `<div><span class="font-mono font-bold text-[#59171b]">#${e(d.member_code)}</span> · ${e(d.name)} <span class="text-slate-400 text-xs">(Rp ${Number(d.balance || 0).toLocaleString('id-ID')})</span></div>`
                     }
                 });
             },
