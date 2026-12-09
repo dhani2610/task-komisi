@@ -3,8 +3,8 @@
 @section('content')
 <a href="{{ route('home') }}" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-500"><i data-lucide="chevron-left" class="w-4 h-4"></i>Kembali</a>
 <p class="label mt-3">Peluang penghasilan</p>
-<h1 class="text-[28px] font-extrabold text-[#0f1b4d] leading-tight">Semua task</h1>
-<p class="text-sm text-slate-500 mt-1">Klik Lihat untuk membuka link task &amp; mengajukan validasi admin.</p>
+<h1 class="text-[28px] font-extrabold text-[#0f1b4d] leading-tight">Semua project</h1>
+<p class="text-sm text-slate-500 mt-1">Klik Lihat untuk membuka link project &amp; mengajukan validasi admin.</p>
 
 <div class="space-y-3 mt-5">
     @php $palette = ['bg-rose-100 text-rose-500', 'bg-emerald-100 text-emerald-600', 'bg-blue-100 text-blue-600', 'bg-amber-100 text-amber-600']; @endphp

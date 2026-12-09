@@ -22,8 +22,7 @@ class WalletController extends Controller
         $stats = [
             'earned' => $user->total_earned,
             'withdrawn' => (int) Withdrawal::where('user_id', $user->id)->where('status', 'approved')->sum('amount'),
-            'process' => (int) Withdrawal::where('user_id', $user->id)->where('status', 'pending')->sum('amount')
-                + (int) TaskClaim::where('user_id', $user->id)->where('status', 'pending')->sum('commission'),
+            'process' => 0,
         ];
 
         return view('user.history', compact('user', 'filter', 'days', 'stats'));

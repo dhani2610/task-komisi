@@ -5,7 +5,7 @@
     <div>
         <p class="label">Performa akun</p>
         <h1 class="text-[28px] font-extrabold text-[#0f1b4d] leading-tight">Riwayat aktivitas</h1>
-        <p class="text-sm text-slate-500 mt-1">Pantau semua komisi dan penarikan kamu.</p>
+        <p class="text-sm text-slate-500 mt-1">Pantau semua insentif dan penarikan kamu.</p>
     </div>
     <button type="button" onclick="openModal('termsModal')" class="w-9 h-9 rounded-full bg-white shadow-sm grid place-items-center text-slate-500 mt-2"><i data-lucide="more-horizontal" class="w-5 h-5"></i></button>
 </div>
@@ -18,8 +18,8 @@
 
 {{-- Filter horizontal (load data via JS AJAX tanpa reload halaman) --}}
 <div id="filterBar" class="flex gap-2 overflow-x-auto mt-4 -mx-5 px-5 pb-1" style="scrollbar-width:none">
-    @foreach(['all' => 'Semua', 'task' => 'Komisi masuk', 'withdrawal' => 'Penarikan dana'] as $k => $l)
-        <button type="button" data-tipe="{{ $k }}" class="f-pill whitespace-nowrap px-4 py-2.5 rounded-full text-[13px] font-semibold border transition {{ $filter === $k ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/30' : 'bg-white text-slate-700 border-slate-100' }}">{{ $l }}</button>
+    @foreach(['all' => 'Semua', 'task' => 'Insentif masuk', 'withdrawal' => 'Penarikan dana'] as $k => $l)
+        <button type="button" data-tipe="{{ $k }}" class="f-pill whitespace-nowrap px-4 py-2.5 rounded-full text-[13px] font-semibold border transition {{ $filter === $k ? 'bg-[#59171b] text-white border-[#59171b] shadow-md shadow-[#59171b]/30' : 'bg-white text-slate-700 border-slate-100' }}">{{ $l }}</button>
     @endforeach
 </div>
 
@@ -87,7 +87,7 @@
         curTipe = btn.dataset.tipe;
         document.querySelectorAll('.f-pill').forEach(b => {
             const on = b === btn;
-            b.className = `f-pill whitespace-nowrap px-4 py-2.5 rounded-full text-[13px] font-semibold border transition ${on ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/30' : 'bg-white text-slate-700 border-slate-100'}`;
+            b.className = `f-pill whitespace-nowrap px-4 py-2.5 rounded-full text-[13px] font-semibold border transition ${on ? 'bg-[#59171b] text-white border-[#59171b] shadow-md shadow-[#59171b]/30' : 'bg-white text-slate-700 border-slate-100'}`;
         });
         loadHistory(1);
     });

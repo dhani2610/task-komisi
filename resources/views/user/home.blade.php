@@ -15,7 +15,7 @@
 @section('content')
 {{-- Slider Promo Akhir Pekan (aktif & bisa disetting superadmin) --}}
 @if($sliders->count())
-<div id="promoSlider" class="rounded-[26px] text-white relative overflow-hidden bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#1e3a8a] shadow-xl shadow-blue-600/25">
+<div id="promoSlider" class="rounded-[26px] text-white relative overflow-hidden bg-gradient-to-br from-[#59171b] via-[#7c2228] to-[#b56556] shadow-xl shadow-[#59171b]/25">
     <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/10 pointer-events-none"></div>
     <div class="absolute right-6 -bottom-10 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
     <div id="sliderTrack" class="flex transition-transform duration-500 ease-out">
@@ -44,15 +44,15 @@
     <div class="pr-2 border-r border-slate-100">
         <p class="text-[11px] text-slate-500">Saldo dapat ditarik</p>
         <p class="font-extrabold text-[15px] text-[#0f1b4d] mt-1 truncate">{{ rupiah($user->available) }}</p>
-        <button type="button" onclick="openModal('withdrawModal')" class="text-xs font-bold text-blue-600 mt-1.5 inline-flex items-center gap-0.5">Tarik <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></button>
+        <button type="button" onclick="openModal('withdrawModal')" class="text-xs font-bold text-[#59171b] mt-1.5 inline-flex items-center gap-0.5">Tarik <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></button>
     </div>
     <div class="px-2 border-r border-slate-100">
-        <p class="text-[11px] text-slate-500">Komisi hari ini</p>
+        <p class="text-[11px] text-slate-500">Insentif hari ini</p>
         <p class="font-extrabold text-[15px] text-emerald-600 mt-1 truncate">{{ rupiah($todayCommission) }}</p>
         <p class="text-[10.5px] font-semibold text-emerald-500 mt-1.5 leading-tight">+{{ $user->credit_score }}% skor</p>
     </div>
     <div class="pl-2">
-        <p class="text-[11px] text-slate-500">Tugas selesai</p>
+        <p class="text-[11px] text-slate-500">Project selesai</p>
         <p class="font-extrabold text-[22px] text-[#0f1b4d] leading-tight mt-0.5">{{ $monthTasks }}</p>
         <p class="text-[11px] text-slate-400">bulan ini</p>
     </div>
@@ -62,7 +62,7 @@
 <div class="flex items-end justify-between mt-7 mb-3">
     <div>
         <p class="label">Peluang penghasilan</p>
-        <h2 class="text-xl font-extrabold text-[#0f1b4d]">Tugas Belanja Komisi</h2>
+        <h2 class="text-xl font-extrabold text-[#0f1b4d]">Project Belanja Insentif</h2>
     </div>
     <button type="button" onclick="openModal('termsModal')" class="w-7 h-7 rounded-full border border-slate-200 text-slate-400 grid place-items-center" aria-label="Info"><i data-lucide="info" class="w-4 h-4"></i></button>
 </div>

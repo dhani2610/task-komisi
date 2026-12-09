@@ -10,18 +10,18 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.min.css">
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
     <style>
-        body { background: radial-gradient(1200px 600px at 50% -10%, #dbe6ff 0%, #eef2ff 45%, #f4f6fb 100%); }
-        .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f3f6ff; position: relative; box-shadow: 0 0 80px rgba(37,99,235,.08); }
-        .card { background: #fff; border-radius: 22px; box-shadow: 0 6px 24px rgba(30,64,175,.06); }
-        .label { font-size: 11px; letter-spacing: .12em; font-weight: 700; color: #2563eb; text-transform: uppercase; }
+        body { background: linear-gradient(160deg, #59171b 0%, #9b4b44 45%, #fed7b8 100%); background-attachment: fixed; }
+        .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: linear-gradient(180deg, #fff8f3 0%, #fdeee2 100%); position: relative; box-shadow: 0 0 80px rgba(89,23,27,.22); }
+        .card { background: #fff; border-radius: 22px; box-shadow: 0 6px 24px rgba(89,23,27,.07); }
+        .label { font-size: 11px; letter-spacing: .12em; font-weight: 700; color: #59171b; text-transform: uppercase; }
         .nav-i { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: #64748b; padding: 10px 0 8px; flex: 1; }
-        .nav-i.on { color: #1d4ed8; }
-        .nav-i.on::before { content: ''; position: absolute; top: 0; width: 26px; height: 4px; border-radius: 0 0 6px 6px; background: #2563eb; }
+        .nav-i.on { color: #59171b; }
+        .nav-i.on::before { content: ''; position: absolute; top: 0; width: 26px; height: 4px; border-radius: 0 0 6px 6px; background: #59171b; }
         .inp { width: 100%; border: 1.5px solid #e2e8f0; background: #fff; border-radius: 14px; padding: 13px 14px; font-size: 14px; outline: none; transition: .15s; }
-        .inp:focus { border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37,99,235,.1); }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border-radius: 14px; padding: 14px; font-weight: 700; font-size: 14px; background: linear-gradient(135deg,#2563eb,#1d4ed8); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,.28); transition: .15s; cursor: pointer; }
+        .inp:focus { border-color: #59171b; box-shadow: 0 0 0 4px rgba(89,23,27,.12); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border-radius: 14px; padding: 14px; font-weight: 700; font-size: 14px; background: linear-gradient(135deg,#59171b,#84262c); color: #fff; box-shadow: 0 8px 20px rgba(89,23,27,.28); transition: .15s; cursor: pointer; }
         .btn:active { transform: scale(.98); }
-        .btn-soft { background: #eaf0ff; color: #1d4ed8; box-shadow: none; }
+        .btn-soft { background: #fde8d7; color: #59171b; box-shadow: none; }
         .pill { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
         .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); backdrop-filter: blur(3px); z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; }
         .modal-bg.open { display: flex; }

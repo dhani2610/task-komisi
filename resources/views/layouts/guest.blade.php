@@ -7,22 +7,22 @@
     <link rel="icon" href="{{ site_favicon() }}">
     @include('partials.assets')
     <style>
-        body { background: radial-gradient(1000px 600px at 50% -10%, #cfdcff 0%, #eef2ff 50%, #f4f6fb 100%); }
+        body { background: linear-gradient(160deg, #59171b 0%, #9b4b44 48%, #fed7b8 100%); }
         .inp { width: 100%; border: 1.5px solid #e2e8f0; background: #fff; border-radius: 14px; padding: 13px 14px 13px 44px; font-size: 14px; outline: none; transition: .15s; }
-        .inp:focus { border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37,99,235,.1); }
-        .btn { width: 100%; border-radius: 14px; padding: 14px; font-weight: 700; font-size: 14px; background: linear-gradient(135deg,#2563eb,#1d4ed8); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,.3); transition: .15s; }
+        .inp:focus { border-color: #59171b; box-shadow: 0 0 0 4px rgba(89,23,27,.12); }
+        .btn { width: 100%; border-radius: 14px; padding: 14px; font-weight: 700; font-size: 14px; background: linear-gradient(135deg,#59171b,#84262c); color: #fff; box-shadow: 0 8px 20px rgba(89,23,27,.3); transition: .15s; }
         .btn:active { transform: scale(.98); }
     </style>
 </head>
 <body class="font-sans antialiased text-slate-800 min-h-screen grid place-items-center p-5">
 <div class="w-full max-w-[420px]">
     <div class="text-center mb-6">
-        <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-blue-500 to-blue-700 grid place-items-center shadow-xl shadow-blue-500/30 text-white overflow-hidden">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-[#59171b] to-[#84262c] grid place-items-center shadow-xl shadow-[#59171b]/30 text-white overflow-hidden">
             @if(site_logo())<img src="{{ site_logo() }}" class="w-full h-full object-cover">@else<i data-lucide="wallet-cards" class="w-8 h-8"></i>@endif
         </div>
-        <p class="mt-4 text-[11px] font-bold tracking-[.14em] text-blue-600 uppercase">{{ site_name() }}</p>
-        <h1 class="text-2xl font-extrabold text-[#0f1b4d] mt-1">@yield('heading')</h1>
-        <p class="text-sm text-slate-500 mt-1">@yield('sub')</p>
+        <p class="mt-4 text-[11px] font-bold tracking-[.14em] text-[#fed7b8] uppercase">{{ site_name() }}</p>
+        <h1 class="text-2xl font-extrabold text-white mt-1">@yield('heading')</h1>
+        <p class="text-sm text-[#fed7b8]/90 mt-1">@yield('sub')</p>
     </div>
     <div class="bg-white rounded-[26px] p-6 shadow-[0_10px_40px_rgba(30,64,175,.1)]">
         @yield('content')
