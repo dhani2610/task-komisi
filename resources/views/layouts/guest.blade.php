@@ -27,7 +27,7 @@
     <div class="bg-white rounded-[26px] p-6 shadow-[0_10px_40px_rgba(30,64,175,.1)]">
         @yield('content')
     </div>
-    <p class="text-center text-sm text-slate-500 mt-5">@yield('footer')</p>
+    <p class="text-center text-sm text-white/90 mt-5">@yield('footer')</p>
 </div>
 <script>
     lucide.createIcons();
