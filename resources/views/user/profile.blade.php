@@ -27,7 +27,7 @@
         <button type="button" onclick="openModal('topupModal')" class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 grid place-items-center"><i data-lucide="wallet" class="w-5 h-5"></i></button>
     </div>
     <div class="grid grid-cols-2 border-t border-slate-100">
-        <div class="p-4 border-r border-slate-100"><p class="text-[11px] text-slate-500">Dana ditahan</p><p class="font-extrabold text-sm mt-1">{{ rupiah($user->held) }}</p></div>
+        <div class="p-4 border-r border-slate-100"><p class="text-[11px] text-slate-500">Dana dibekukan</p><p class="font-extrabold text-sm mt-1">{{ rupiah($user->held) }}</p></div>
         <div class="p-4"><p class="text-[11px] text-slate-500">Skor kredit</p><p class="font-extrabold text-sm mt-1 text-emerald-600">{{ $user->credit_score }} <span class="text-slate-400 font-medium">/100</span> ✓</p></div>
     </div>
 </div>

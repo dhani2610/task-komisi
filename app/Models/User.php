@@ -39,10 +39,10 @@ class User extends Authenticatable
         return $this->hasMany(UserNotice::class)->latest();
     }
 
-    /** Dana yang sedang diajukan untuk penarikan (belum diproses). */
+    /** Dana dibekukan yang diatur oleh superadmin. */
     public function getHeldAttribute(): int
     {
-        return (int) Withdrawal::where('user_id', $this->id)->where('status', 'pending')->sum('amount');
+        return (int) ($this->frozen_balance ?? 0);
     }
 
     public function getAvailableAttribute(): int
@@ -72,11 +72,9 @@ class User extends Authenticatable
         return $i ?: 'U';
     }
 
-    public function getCreditScoreAttribute(): int
+    public function getCreditScoreAttribute($value): int
     {
-        $ok = TaskClaim::where('user_id', $this->id)->where('status', 'approved')->count();
-        $bad = TaskClaim::where('user_id', $this->id)->where('status', 'rejected')->count();
-        return max(0, min(100, 80 + $ok * 2 - $bad * 5));
+        return $value !== null ? (int) $value : 80;
     }
 
     public function getMaskedAccountAttribute(): string

@@ -32,7 +32,7 @@ class UserController extends Controller
         ], fn ($u) => [
             'id' => $u->id, 'name' => $u->name, 'phone' => $u->phone,
             'role' => $u->role, 'tier' => $u->tier, 'status' => $u->status, 'is_self' => $u->id === $request->user()->id,
-            'balance' => rupiah($u->balance), 'initials' => $u->initials,
+            'balance' => rupiah($u->balance), 'frozen_raw' => (int) ($u->frozen_balance ?? 0), 'frozen' => rupiah($u->frozen_balance ?? 0), 'credit_score' => $u->credit_score, 'initials' => $u->initials,
             'joined' => tgl($u->created_at),
         ]);
     }
@@ -61,12 +61,15 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
+        $request->merge(['frozen_balance' => (int) preg_replace('/\D/', '', (string) $request->input('frozen_balance', 0))]);
         $d = $request->validate([
             'name' => 'required|string|max:100',
             'phone' => ['required', 'regex:/^[0-9+]{9,16}$/', Rule::unique('users', 'phone')->ignore($user->id)],
             'role' => ['required', Rule::in(['user', 'superadmin'])],
             'tier' => ['required', Rule::in(['Bronze', 'Silver', 'Gold', 'Platinum'])],
             'status' => ['required', Rule::in(['active', 'suspended', 'blocked'])],
+            'frozen_balance' => ['nullable', 'integer', 'min:0'],
+            'credit_score' => ['nullable', 'integer', 'min:0', 'max:100'],
             'password' => ['nullable', Password::min(6)],
         ], ['phone.regex' => 'Nomor HP tidak valid (9-16 digit angka).', 'phone.unique' => 'Nomor HP sudah dipakai.']);
 

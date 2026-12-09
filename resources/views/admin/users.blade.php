@@ -10,7 +10,7 @@
             <button type="button" class="abtn abtn-primary" onclick="openUserModal()"><i data-lucide="user-plus" class="w-4 h-4"></i>Tambah akun</button>
         </div>
     </div>
-    <table id="tbl" class="display"><thead><tr><th>#</th><th>Nama</th><th>No. HP</th><th>Role</th><th>Saldo</th><th>Status</th><th>Aksi</th></tr></thead></table>
+    <table id="tbl" class="display"><thead><tr><th>#</th><th>Nama</th><th>No. HP</th><th>Role</th><th>Saldo</th><th>Dibekukan</th><th>Skor</th><th>Status</th><th>Aksi</th></tr></thead></table>
 </div>
 @push('scripts')
 <script>
@@ -24,6 +24,8 @@
         { data: 'phone', render: v => esc(v || '-') },
         { data: 'role', render: v => `<span class="badge ${roleBadge[v]} capitalize">${v}</span>` },
         { data: 'balance', render: v => `<span class="font-bold">${esc(v)}</span>` },
+        { data: 'frozen', orderable: false, render: v => `<span class="text-xs font-semibold text-slate-600">${esc(v)}</span>` },
+        { data: 'credit_score', orderable: false, render: v => `<span class="font-bold text-emerald-600">${esc(v)}<span class="text-slate-400 font-normal text-xs">/100</span></span>` },
         { data: 'status', render: v => badge(v) },
         { data: null, orderable: false, render: (v, t, r) => `<div class="flex gap-1.5 flex-wrap">
             <button type="button" class="abtn abtn-info" onclick="openUserModal(${r.id})"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>Edit</button>
@@ -66,8 +68,9 @@
     }
 
     async function openUserModal(id = null) {
-        const u = id ? R[id] : { name: '', phone: '', role: 'user', tier: 'Bronze', status: 'active' };
+        const u = id ? R[id] : { name: '', phone: '', role: 'user', tier: 'Bronze', status: 'active', frozen_raw: 0 };
         const opt = (arr, cur) => arr.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`).join('');
+        const fmtRp = v => { const d = String(v ?? '').replace(/\D/g, ''); return d ? Number(d).toLocaleString('id-ID') : ''; };
         const { isConfirmed, value } = await Swal.fire({
             title: id ? 'Edit akun' : 'Tambah akun', showCancelButton: true, confirmButtonText: 'Simpan', cancelButtonText: 'Batal', confirmButtonColor: '#2563eb', width: 520,
             html: `<div class="space-y-3">
@@ -77,12 +80,18 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div><label class="text-xs font-bold text-slate-500">Role</label><select id="u_role" class="fld mt-1">${opt([['user', 'User'], ['superadmin', 'Superadmin']], u.role)}</select></div>
                     <div><label class="text-xs font-bold text-slate-500">Level / Tier</label><select id="u_tier" class="fld mt-1">${opt([['Bronze', 'Bronze'], ['Silver', 'Silver'], ['Gold', 'Gold'], ['Platinum', 'Platinum']], u.tier || 'Bronze')}</select></div>
-                    ${id ? `<div class="col-span-2"><label class="text-xs font-bold text-slate-500">Status akun</label><select id="u_status" class="fld mt-1">${opt([['active', 'Aktif'], ['suspended', 'Ditangguhkan'], ['blocked', 'Diblokir / Nonaktif']], u.status)}</select></div>` : ''}</div>
+                    ${id ? `<div><label class="text-xs font-bold text-slate-500">Status akun</label><select id="u_status" class="fld mt-1">${opt([['active', 'Aktif'], ['suspended', 'Ditangguhkan'], ['blocked', 'Diblokir / Nonaktif']], u.status)}</select></div>
+                    <div><label class="text-xs font-bold text-slate-500">Skor kredit (0-100)</label><input id="u_score" type="number" min="0" max="100" class="fld mt-1 font-bold" value="${esc(u.credit_score ?? 80)}"></div>
+                    <div class="col-span-2"><label class="text-xs font-bold text-slate-500">Dana dibekukan (Rp)</label><input id="u_frozen" type="text" inputmode="numeric" class="fld mt-1 font-bold" value="${fmtRp(u.frozen_raw || 0)}" placeholder="0"></div>` : ''}</div>
                 <div><label class="text-xs font-bold text-slate-500">${id ? 'Password baru (kosongkan jika tidak diganti)' : 'Password'}</label><input id="u_pass" type="text" class="fld mt-1" placeholder="Minimal 6 karakter"></div></div>`,
-            didOpen: () => initSelectSearch(Swal.getHtmlContainer()),
+            didOpen: () => {
+                initSelectSearch(Swal.getHtmlContainer());
+                const fr = document.getElementById('u_frozen');
+                if (fr) fr.addEventListener('input', () => { fr.value = fmtRp(fr.value); });
+            },
             preConfirm: async () => {
                 const d = { name: u_name.value, phone: u_phone.value, role: u_role.value, tier: u_tier.value, password: u_pass.value };
-                if (id) d.status = u_status.value;
+                if (id) { d.status = u_status.value; d.frozen_balance = (u_frozen.value || '0').replace(/\D/g, ''); d.credit_score = u_score.value; }
                 const r = await api(id ? `${base}/${id}` : base, id ? 'PUT' : 'POST', d);
                 if (!r.ok) { Swal.showValidationMessage(r.message); return false; } return r;
             },
