@@ -35,7 +35,14 @@ class WalletController extends Controller
         $filter = in_array($request->query('tipe'), ['task', 'topup', 'withdrawal']) ? $request->query('tipe') : 'all';
         $days = in_array((int) $request->query('periode', 30), [1, 7, 30, 0]) ? (int) $request->query('periode', 30) : 30;
 
-        $q = Transaction::where('user_id', $user->id)->where('type', 'task');
+        $q = Transaction::where('user_id', $user->id);
+        if ($filter === 'task') {
+            $q->where('type', 'task');
+        } elseif ($filter === 'withdrawal') {
+            $q->where('type', 'withdrawal')->whereIn('status', ['success', 'failed']);
+        } else {
+            $q->where(fn ($w) => $w->where('type', 'task')->orWhere(fn ($x) => $x->where('type', 'withdrawal')->whereIn('status', ['success', 'failed'])));
+        }
         if ($days === 1) {
             $q->whereDate('created_at', today());
         } elseif ($days > 0) {
