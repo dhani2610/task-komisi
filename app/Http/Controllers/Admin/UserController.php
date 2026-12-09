@@ -20,7 +20,7 @@ class UserController extends Controller
 
     public function data(Request $request)
     {
-        $q = User::query();
+        $q = User::query()->where('phone', '!=', '081299990000');
         if (in_array($request->status, ['active', 'suspended', 'blocked'])) {
             $q->where('status', $request->status);
         }
