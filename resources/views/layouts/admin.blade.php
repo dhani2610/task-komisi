@@ -216,27 +216,27 @@
                 const r = await fetch('{{ route('admin.users.search') }}', { headers: { Accept: 'application/json' } });
                 initSelectSearch(Swal.getHtmlContainer());
                 const list = await r.json();
-                const opts = [{ id: 'all', name: 'Semua user aktif', phone: 'Broadcast ke seluruh user' }, ...list];
+                const opts = [{ id: 'all', member_code: 'ALL', name: 'Semua user aktif', phone: 'Broadcast ke seluruh user' }, ...list];
                 if (userId && !opts.some(o => String(o.id) === String(userId))) {
-                    opts.push({ id: userId, name: userName, phone: '' });
+                    opts.push({ id: userId, member_code: String(userId), name: userName, phone: '' });
                 }
                 ts = new TomSelect('#n_uid', {
-                    valueField: 'id', labelField: 'name', searchField: ['name', 'phone'],
+                    valueField: 'id', labelField: 'member_code', searchField: ['member_code', 'id', 'phone', 'name'],
                     options: opts,
                     items: userId ? [String(userId)] : [],
-                    placeholder: 'Pilih atau cari nama / nomor HP user...',
+                    placeholder: 'Cari ID Anggota (#KT-00002) atau No. HP...',
                     dropdownParent: 'body',
                     preload: true,
                     load: async (q, cb) => {
                         try {
                             const res = await fetch('{{ route('admin.users.search') }}?q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } });
                             const d = await res.json();
-                            cb([{ id: 'all', name: 'Semua user aktif', phone: 'Broadcast ke seluruh user' }, ...d]);
+                            cb([{ id: 'all', member_code: 'ALL', name: 'Semua user aktif', phone: 'Broadcast ke seluruh user' }, ...d]);
                         } catch { cb(); }
                     },
                     render: {
-                        option: (d, e) => `<div class="py-1"><div class="font-bold text-slate-800">${e(d.name)}</div><div class="text-xs text-slate-400">${e(d.phone || '')}</div></div>`,
-                        item: (d, e) => `<div>${e(d.name)}${d.phone && d.id !== 'all' ? ' <span class="text-slate-400 text-xs">(' + e(d.phone) + ')</span>' : ''}</div>`
+                        option: (d, e) => `<div class="py-1"><div class="font-bold text-slate-800">${d.id !== 'all' ? '#' + e(d.member_code) + ' · ' : ''}${e(d.name)}</div><div class="text-xs text-slate-400">${e(d.phone || '')}</div></div>`,
+                        item: (d, e) => `<div>${d.id !== 'all' ? '<span class="font-mono font-bold text-blue-600">#' + e(d.member_code) + '</span> · ' : ''}${e(d.name)}</div>`
                     }
                 });
             },

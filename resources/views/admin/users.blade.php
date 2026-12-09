@@ -18,7 +18,7 @@
     const roleBadge = { user: 'badge-slate', admin: 'badge-blue', superadmin: 'badge-amber' };
     const tierBadge = { Bronze: 'bg-orange-50 text-orange-600', Silver: 'bg-slate-100 text-slate-600', Gold: 'bg-amber-50 text-amber-600', Platinum: 'bg-indigo-50 text-indigo-600' };
     const dt = makeTable('#tbl', '{{ route('admin.users.data') }}', [
-        { data: 'id', render: v => '#' + v },
+        { data: 'id', render: (v, t, r) => `<span class="font-mono text-xs font-bold text-blue-600">#${esc(r.member_code)}</span>` },
         { data: 'name', render: (v, t, r) => `<div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold grid place-items-center text-xs shrink-0">${esc(r.initials)}</div>
             <div><p class="font-bold">${esc(v)} ${r.role === 'user' ? `<span class="badge ${tierBadge[r.tier] || 'badge-slate'} ml-1">${esc(r.tier)}</span>` : ''}</p><p class="text-xs text-slate-400">${esc(r.phone || '-')}</p></div></div>` },
         { data: 'phone', render: v => esc(v || '-') },

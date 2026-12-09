@@ -54,9 +54,9 @@
                 const r = await fetch('{{ route('admin.users.search') }}', { headers: { Accept: 'application/json' } });
                 const list = await r.json();
                 ts = new TomSelect('#db_uid', {
-                    valueField: 'id', labelField: 'name', searchField: ['name', 'phone'],
+                    valueField: 'id', labelField: 'member_code', searchField: ['member_code', 'id', 'phone', 'name'],
                     options: list,
-                    placeholder: 'Pilih atau cari nama / nomor HP user...',
+                    placeholder: 'Cari ID Anggota (#KT-00002) atau No. HP...',
                     dropdownParent: 'body',
                     preload: true,
                     load: async (q, cb) => {
@@ -66,8 +66,8 @@
                         } catch { cb(); }
                     },
                     render: {
-                        option: (d, e) => `<div class="py-1"><div class="font-bold text-slate-800">${e(d.name)}</div><div class="text-xs text-slate-400">${e(d.phone || '-')} · Saldo: Rp ${Number(d.balance || 0).toLocaleString('id-ID')}</div></div>`,
-                        item: (d, e) => `<div>${e(d.name)} <span class="text-slate-400 text-xs">(Rp ${Number(d.balance || 0).toLocaleString('id-ID')})</span></div>`
+                        option: (d, e) => `<div class="py-1"><div class="font-bold text-slate-800">#${e(d.member_code)} · ${e(d.name)}</div><div class="text-xs text-slate-400">${e(d.phone || '-')} · Saldo: Rp ${Number(d.balance || 0).toLocaleString('id-ID')}</div></div>`,
+                        item: (d, e) => `<div><span class="font-mono font-bold text-blue-600">#${e(d.member_code)}</span> · ${e(d.name)} <span class="text-slate-400 text-xs">(Rp ${Number(d.balance || 0).toLocaleString('id-ID')})</span></div>`
                     }
                 });
             },

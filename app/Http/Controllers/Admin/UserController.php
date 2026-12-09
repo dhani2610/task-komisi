@@ -27,10 +27,10 @@ class UserController extends Controller
         if (in_array($request->role, ['user', 'superadmin'])) {
             $q->where('role', $request->role);
         }
-        return $this->dt($request, $q, ['name', 'phone'], [
+        return $this->dt($request, $q, ['id', 'name', 'phone'], [
             0 => 'id', 1 => 'name', 2 => 'phone', 3 => 'role', 4 => 'balance', 5 => 'status',
         ], fn ($u) => [
-            'id' => $u->id, 'name' => $u->name, 'phone' => $u->phone,
+            'id' => $u->id, 'member_code' => $u->member_code, 'name' => $u->name, 'phone' => $u->phone,
             'role' => $u->role, 'tier' => $u->tier, 'status' => $u->status, 'is_self' => $u->id === $request->user()->id,
             'balance' => rupiah($u->balance), 'frozen_raw' => (int) ($u->frozen_balance ?? 0), 'frozen' => rupiah($u->frozen_balance ?? 0), 'credit_score' => $u->credit_score, 'initials' => $u->initials,
             'joined' => tgl($u->created_at),
@@ -40,9 +40,23 @@ class UserController extends Controller
     public function search(Request $request)
     {
         $s = trim((string) $request->q);
+        $idNum = preg_match('/^#?kt-?0*(\d+)$/i', $s, $m) ? (int) $m[1] : (ctype_digit($s) ? (int) $s : null);
         return User::where('role', 'user')
-            ->when($s, fn ($q) => $q->where(fn ($w) => $w->where('name', 'like', "%$s%")->orWhere('phone', 'like', "%$s%")))
-            ->orderBy('name')->limit(8)->get(['id', 'name', 'phone', 'balance']);
+            ->when($s, fn ($q) => $q->where(function ($w) use ($s, $idNum) {
+                if ($idNum !== null) {
+                    $w->where('id', $idNum)->orWhere('phone', 'like', "%$s%");
+                } else {
+                    $w->where('name', 'like', "%$s%")->orWhere('phone', 'like', "%$s%");
+                }
+            }))
+            ->orderBy('id', 'desc')->limit(10)->get(['id', 'name', 'phone', 'balance'])
+            ->map(fn ($u) => [
+                'id' => $u->id,
+                'member_code' => $u->member_code,
+                'name' => $u->name,
+                'phone' => $u->phone,
+                'balance' => $u->balance,
+            ]);
     }
 
     public function store(Request $request)

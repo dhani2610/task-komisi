@@ -20,9 +20,15 @@ trait DataTables
         $total = (clone $query)->count();
 
         if ($s = trim((string) $request->input('search.value'))) {
-            $query->where(function ($q) use ($searchable, $s) {
+            $idNum = preg_match('/^#?kt-?0*(\d+)$/i', $s, $m) ? (int) $m[1] : (ctype_digit($s) ? (int) $s : null);
+            $query->where(function ($q) use ($searchable, $s, $idNum) {
                 foreach ($searchable as $col) {
-                    if (str_contains($col, '.')) {
+                    if ($col === 'id' && $idNum !== null) {
+                        $q->orWhere('id', $idNum);
+                    } elseif (str_ends_with($col, '.id') && $idNum !== null) {
+                        [$rel, $c] = explode('.', $col, 2);
+                        $q->orWhereHas($rel, fn ($r) => $r->where($c, $idNum));
+                    } elseif (str_contains($col, '.')) {
                         [$rel, $c] = explode('.', $col, 2);
                         $q->orWhereHas($rel, fn ($r) => $r->where($c, 'like', "%$s%"));
                     } else {

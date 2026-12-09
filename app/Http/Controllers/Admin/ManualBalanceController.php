@@ -44,7 +44,7 @@ class ManualBalanceController extends Controller
             $q->whereDate('created_at', '<=', $request->date_to);
         }
 
-        return $this->dt($request, $q, ['user.name', 'user.phone', 'note', 'amount'], [
+        return $this->dt($request, $q, ['user.id', 'user.name', 'user.phone', 'note', 'amount'], [
             0 => 'id', 1 => null, 2 => 'amount', 3 => 'note', 4 => null, 5 => 'created_at',
         ], fn ($m) => [
             'id' => $m->id,
