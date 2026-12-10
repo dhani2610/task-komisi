@@ -18,7 +18,7 @@
 
 {{-- Filter horizontal (load data via JS AJAX tanpa reload halaman) --}}
 <div id="filterBar" class="flex gap-2 overflow-x-auto mt-4 -mx-5 px-5 pb-1" style="scrollbar-width:none">
-    @foreach(['all' => 'Semua', 'task' => 'Insentif masuk', 'withdrawal' => 'Penarikan dana'] as $k => $l)
+    @foreach(['all' => 'Semua', 'withdrawal' => 'Penarikan dana'] as $k => $l)
         <button type="button" data-tipe="{{ $k }}" class="f-pill whitespace-nowrap px-4 py-2.5 rounded-full text-[13px] font-semibold border transition {{ $filter === $k ? 'bg-[#59171b] text-white border-[#59171b] shadow-md shadow-[#59171b]/30' : 'bg-white text-slate-700 border-slate-100' }}">{{ $l }}</button>
     @endforeach
 </div>
