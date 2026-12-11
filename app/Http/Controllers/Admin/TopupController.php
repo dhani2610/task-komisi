@@ -24,7 +24,10 @@ class TopupController extends Controller
         if (in_array($request->status, ['pending', 'approved', 'rejected'])) {
             $q->where('status', $request->status);
         }
-        return $this->dt($request, $q, ['user.name', 'user.phone', 'amount'], [
+        if ($request->filled('user_id')) {
+            $q->where('user_id', (int) $request->user_id);
+        }
+        return $this->dt($request, $q, ['user.id', 'user.name', 'user.phone', 'amount'], [
             0 => 'id', 1 => null, 2 => 'amount', 3 => 'method', 4 => 'created_at', 5 => 'status',
         ], fn ($t) => [
             'id' => $t->id,

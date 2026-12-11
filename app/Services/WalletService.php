@@ -67,11 +67,6 @@ class WalletService
             if ($w->status !== 'pending') {
                 throw new RuntimeException('Penarikan ini sudah diproses.');
             }
-            $user = User::lockForUpdate()->findOrFail($w->user_id);
-            if ($user->balance < $w->amount) {
-                throw new RuntimeException('Saldo user tidak cukup (' . rupiah($user->balance) . ').');
-            }
-            $user->decrement('balance', $w->amount);
             $w->update(['status' => 'approved', 'proof' => $proofPath, 'processed_by' => $admin->id, 'processed_at' => now()]);
             self::tx('withdrawal', $w->id, 'success');
             self::notify($w->user_id, 'success', 'Penarikan berhasil masuk', 'Dana sebesar ' . rupiah($w->amount) . ' telah dikirim ke rekening ' . $w->bank_name . ' kamu.');
@@ -87,6 +82,7 @@ class WalletService
             }
             $note = $note ?: 'Silakan coba lagi.';
             $w->update(['status' => 'rejected', 'note' => $note, 'processed_by' => $admin->id, 'processed_at' => now()]);
+            User::whereKey($w->user_id)->increment('balance', $w->amount);
             self::tx('withdrawal', $w->id, 'failed', 'Penarikan gagal. ' . $note);
             self::notify($w->user_id, 'failed', 'Penarikan gagal', 'Penarikan sebesar ' . rupiah($w->amount) . ' gagal. ' . $note);
         });

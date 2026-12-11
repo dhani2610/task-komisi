@@ -15,7 +15,7 @@
     <div class="w-[62px] h-[62px] rounded-full bg-[#fde8d7] text-[#59171b] font-extrabold text-xl grid place-items-center shrink-0">{{ $user->initials }}</div>
     <div class="flex-1 min-w-0">
         <p class="font-extrabold text-[17px] text-[#2d0b0e] truncate">{{ $user->name }}</p>
-        <p class="text-xs text-slate-500 mt-0.5">ID Anggota #{{ $user->member_code }}</p>
+        <p class="text-xs text-slate-500 mt-0.5">ID Anggota #{{ $user->member_code }} · {{ $user->phone }}</p>
     </div>
     <span class="pill {{ $tierStyle }} shrink-0">{{ $user->tier }}</span>
 </div>

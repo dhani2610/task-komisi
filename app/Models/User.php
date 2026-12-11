@@ -74,7 +74,7 @@ class User extends Authenticatable
 
     public function getCreditScoreAttribute($value): int
     {
-        return $value !== null ? (int) $value : 80;
+        return $value !== null ? (int) $value : 100;
     }
 
     public function getMaskedAccountAttribute(): string

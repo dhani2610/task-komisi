@@ -34,19 +34,9 @@ class WalletController extends Controller
         $filter = in_array($request->query('tipe'), ['task', 'topup', 'withdrawal']) ? $request->query('tipe') : 'all';
         $days = in_array((int) $request->query('periode', 30), [1, 7, 30, 0]) ? (int) $request->query('periode', 30) : 30;
 
-        $q = Transaction::where('user_id', $user->id);
-        if ($filter === 'task') {
-            $q->where('type', 'task');
-        } elseif ($filter === 'withdrawal') {
-            $q->where('type', 'withdrawal')->whereIn('status', ['success', 'failed']);
-        } else {
-            $q->where(fn ($w) => $w->where('type', 'task')->orWhere(fn ($x) => $x->where('type', 'withdrawal')->whereIn('status', ['success', 'failed'])));
-        }
-        if ($days === 1) {
-            $q->whereDate('created_at', today());
-        } elseif ($days > 0) {
-            $q->where('created_at', '>=', now()->subDays($days));
-        }
+        $q = Transaction::where('user_id', $user->id)
+            ->where('type', 'withdrawal')
+            ->whereIn('status', ['success', 'failed']);
 
         $p = $q->latest('id')->paginate(10);
         $items = $p->getCollection()->map(fn ($t) => [
@@ -157,26 +147,36 @@ class WalletController extends Controller
                 : back()->withErrors(['pin' => 'PIN penarikan salah / tidak valid.'])->withInput();
         }
 
-        if ($data['amount'] > $user->available) {
+        $w = \Illuminate\Support\Facades\DB::transaction(function () use ($user, $data) {
+            $locked = \App\Models\User::lockForUpdate()->findOrFail($user->id);
+            if ($data['amount'] > $locked->available) {
+                return null;
+            }
+            $locked->decrement('balance', $data['amount']);
+
+            $w = Withdrawal::create([
+                'user_id' => $locked->id,
+                'amount' => $data['amount'],
+                'bank_name' => $locked->bank_name,
+                'bank_account_number' => $locked->bank_account_number,
+                'bank_account_name' => $locked->bank_account_name,
+            ]);
+
+            Transaction::create([
+                'user_id' => $locked->id, 'type' => 'withdrawal', 'title' => 'Penarikan ke ' . $locked->bank_name,
+                'subtitle' => $locked->masked_account, 'amount' => -$w->amount, 'status' => 'pending',
+                'ref_type' => 'withdrawal', 'ref_id' => $w->id,
+            ]);
+
+            return $w;
+        });
+
+        if (! $w) {
             $msg = 'Saldo tersedia tidak cukup (' . rupiah($user->available) . ').';
             return $request->expectsJson()
                 ? response()->json(['ok' => false, 'message' => $msg], 422)
                 : back()->withErrors(['amount' => $msg])->withInput();
         }
-
-        $w = Withdrawal::create([
-            'user_id' => $user->id,
-            'amount' => $data['amount'],
-            'bank_name' => $user->bank_name,
-            'bank_account_number' => $user->bank_account_number,
-            'bank_account_name' => $user->bank_account_name,
-        ]);
-
-        Transaction::create([
-            'user_id' => $user->id, 'type' => 'withdrawal', 'title' => 'Penarikan ke ' . $user->bank_name,
-            'subtitle' => $user->masked_account, 'amount' => -$w->amount, 'status' => 'pending',
-            'ref_type' => 'withdrawal', 'ref_id' => $w->id,
-        ]);
 
         $msg = 'Penarikan diajukan. Menunggu persetujuan.';
         return $request->expectsJson()

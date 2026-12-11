@@ -68,7 +68,7 @@ class AuthController extends Controller
             'password.confirmed' => 'Konfirmasi password tidak sama.',
         ]);
 
-        $user = User::create($data + ['role' => 'user', 'status' => 'active']);
+        $user = User::create($data + ['role' => 'user', 'status' => 'active', 'credit_score' => 100]);
         Auth::login($user);
         $request->session()->regenerate();
 

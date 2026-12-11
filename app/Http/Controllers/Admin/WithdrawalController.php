@@ -25,7 +25,10 @@ class WithdrawalController extends Controller
         if (in_array($request->status, ['pending', 'approved', 'rejected'])) {
             $q->where('status', $request->status);
         }
-        return $this->dt($request, $q, ['user.name', 'user.email', 'bank_name', 'bank_account_number', 'amount'], [
+        if ($request->filled('user_id')) {
+            $q->where('user_id', (int) $request->user_id);
+        }
+        return $this->dt($request, $q, ['user.id', 'user.name', 'user.phone', 'bank_name', 'bank_account_number', 'amount'], [
             0 => 'id', 1 => null, 2 => 'amount', 3 => null, 4 => null, 5 => 'created_at', 6 => 'status',
         ], fn ($w) => [
             'id' => $w->id,
