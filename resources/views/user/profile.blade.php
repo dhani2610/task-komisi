@@ -102,9 +102,9 @@
             <button type="button" onclick="closeModal('bankModal')" class="w-8 h-8 grid place-items-center rounded-full text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <form action="{{ route('profile.bank') }}" class="mt-4 space-y-3.5" onsubmit="event.preventDefault(); ajaxSubmit(this, () => { closeModal('bankModal'); setTimeout(() => location.reload(), 800); })">
-            <div><label class="text-xs font-bold text-slate-700">Nama bank / e-wallet</label>
+            <div><label class="text-xs font-bold text-slate-700">Nama bank</label>
                 <input name="bank_name" list="banks" value="{{ $user->bank_name }}" required class="inp mt-1.5" placeholder="BCA">
-                <datalist id="banks">@foreach(['BCA','BRI','BNI','Mandiri','BSI','CIMB Niaga','Permata','DANA','OVO','GoPay','ShopeePay'] as $b)<option value="{{ $b }}">@endforeach</datalist></div>
+                <datalist id="banks">@foreach(['BCA','BRI','BNI','Mandiri','BSI','CIMB Niaga','Permata','BTN','Danamon','OCBC NISP','Maybank','SeaBank','Bank Jago'] as $b)<option value="{{ $b }}">@endforeach</datalist></div>
             <div><label class="text-xs font-bold text-slate-700">Nomor rekening</label>
                 <input name="bank_account_number" inputmode="numeric" value="{{ $user->bank_account_number }}" required class="inp mt-1.5" placeholder="1234567890"></div>
             <div><label class="text-xs font-bold text-slate-700">Nama pemilik rekening</label>
