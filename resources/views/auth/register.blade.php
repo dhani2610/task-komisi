@@ -1,7 +1,7 @@
 @extends('layouts.guest')
 @section('title', 'Daftar')
 @section('heading', 'Buat akun baru')
-@section('sub', 'Daftar gratis dan mulai dapat komisi dari task')
+@section('sub', 'Daftar gratis dan mulai dapat insentif dari project')
 @section('footer')
     Sudah punya akun? <a href="{{ route('login') }}" class="font-bold text-[#fed7b8] underline">Masuk</a>
 @endsection
