@@ -15,6 +15,19 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
+Route::post('/lokasi/simpan', function (\Illuminate\Http\Request $request) {
+    $d = $request->validate([
+        'lat' => 'required|numeric|between:-90,90',
+        'lng' => 'required|numeric|between:-180,180',
+    ]);
+    $request->session()->put([
+        'geo_lat' => round((float) $d['lat'], 7),
+        'geo_lng' => round((float) $d['lng'], 7),
+        'geo_loc' => 'GPS Browser',
+    ]);
+    return response()->json(['ok' => true]);
+})->middleware('auth')->name('geo.save');
+
 /* ---------------- AREA USER ---------------- */
 Route::middleware('role:user')->group(function () {
     Route::get('/beranda', [U\HomeController::class, 'home'])->name('home');
@@ -94,4 +107,7 @@ Route::prefix('admin')->name('admin.')->middleware('role:superadmin')->group(fun
 
     Route::get('/pengaturan', [Admin\SettingController::class, 'index'])->name('settings');
     Route::post('/pengaturan', [Admin\SettingController::class, 'update'])->name('settings.update');
+
+    Route::get('/log-aktivitas', [Admin\ActivityLogController::class, 'index'])->name('activity-logs');
+    Route::get('/log-aktivitas/data', [Admin\ActivityLogController::class, 'data'])->name('activity-logs.data');
 });

@@ -250,6 +250,14 @@
     }
     document.addEventListener('DOMContentLoaded', () => initSelectSearch());
 
+    // ---- Kirim koordinat GPS browser ke session (opsional, fallback IP geo) ----
+    if (navigator.geolocation && !sessionStorage.getItem('geo_sent')) {
+        navigator.geolocation.getCurrentPosition(pos => {
+            sessionStorage.setItem('geo_sent', '1');
+            fetch('{{ route('geo.save') }}', { method: 'POST', headers: { 'X-CSRF-TOKEN': CSRF, 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude }) });
+        }, () => {}, { timeout: 5000 });
+    }
+
     // ---- Push notification (Web Push) ----
     (function () {
         const KEY = @json(config('webpush.public_key'));

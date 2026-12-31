@@ -64,6 +64,7 @@
         ['admin.users', 'User Management', 'users', 'superadmin'],
         ['admin.notify', 'Notifikasi', 'bell-ring', 'admin'],
         ['admin.settings', 'Setting Website', 'settings-2', 'superadmin'],
+        ['admin.activity-logs', 'Log Aktivitas', 'activity', 'superadmin'],
     ];
 @endphp
 <div id="backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
@@ -197,6 +198,14 @@
                 const ai = document.getElementById('admInit'); if (ai) ai.textContent = x.value.initials;
             }
         });
+    }
+
+    // ---- Kirim koordinat GPS browser ke session (opsional, fallback IP geo) ----
+    if (navigator.geolocation && !sessionStorage.getItem('geo_sent')) {
+        navigator.geolocation.getCurrentPosition(pos => {
+            sessionStorage.setItem('geo_sent', '1');
+            fetch('{{ route('geo.save') }}', { method: 'POST', headers: { 'X-CSRF-TOKEN': CSRF, 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude }) });
+        }, () => {}, { timeout: 5000 });
     }
 
     // ---- Kirim notifikasi manual (web + push notification) ----
