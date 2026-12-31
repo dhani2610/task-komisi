@@ -64,7 +64,6 @@
         ['admin.users', 'User Management', 'users', 'superadmin'],
         ['admin.notify', 'Notifikasi', 'bell-ring', 'admin'],
         ['admin.settings', 'Setting Website', 'settings-2', 'superadmin'],
-        ['admin.activity-logs', 'Log Aktivitas', 'activity', 'superadmin'],
     ];
 @endphp
 <div id="backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
