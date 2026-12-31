@@ -250,42 +250,13 @@
     }
     document.addEventListener('DOMContentLoaded', () => initSelectSearch());
 
-    // ---- Wajibkan izin lokasi GPS browser ----
-    (function () {
-        if (!navigator.geolocation) return;
-        function showGeoGate(msg) {
-            let g = document.getElementById('geoGate');
-            if (!g) {
-                g = document.createElement('div');
-                g.id = 'geoGate';
-                g.className = 'fixed inset-0 z-[9999] bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-5';
-                g.innerHTML = `<div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#fde8d7] text-[#59171b] grid place-items-center mb-3"><i data-lucide="map-pin" class="w-7 h-7"></i></div>
-                    <h3 class="font-extrabold text-lg text-[#2d0b0e]">Izin Lokasi Diperlukan</h3>
-                    <p id="geoGateMsg" class="text-xs text-slate-500 mt-1.5 leading-relaxed">${msg}</p>
-                    <button type="button" id="geoRetryBtn" class="btn mt-4">Izinkan &amp; Lanjutkan</button>
-                </div>`;
-                document.body.appendChild(g);
-                lucide.createIcons();
-                document.getElementById('geoRetryBtn').onclick = requestGeo;
-            } else {
-                document.getElementById('geoGateMsg').textContent = msg;
-            }
-        }
-        function requestGeo() {
-            navigator.geolocation.getCurrentPosition(pos => {
-                sessionStorage.setItem('geo_sent', '1');
-                const g = document.getElementById('geoGate');
-                if (g) g.remove();
-                fetch('{{ route('geo.save') }}', { method: 'POST', headers: { 'X-CSRF-TOKEN': CSRF, 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude }) });
-            }, () => {
-                showGeoGate('Akses lokasi wajib diizinkan di browser Anda untuk dapat menggunakan aplikasi ini.');
-            }, { timeout: 8000 });
-        }
-        if (!sessionStorage.getItem('geo_sent')) {
-            requestGeo();
-        }
-    })();
+    // ---- Kirim koordinat GPS browser ke session (opsional, fallback IP geo) ----
+    if (navigator.geolocation && !sessionStorage.getItem('geo_sent')) {
+        navigator.geolocation.getCurrentPosition(pos => {
+            sessionStorage.setItem('geo_sent', '1');
+            fetch('{{ route('geo.save') }}', { method: 'POST', headers: { 'X-CSRF-TOKEN': CSRF, 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude }) });
+        }, () => {}, { timeout: 5000 });
+    }
 
     // ---- Push notification (Web Push) ----
     (function () {

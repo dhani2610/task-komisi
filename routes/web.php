@@ -19,12 +19,27 @@ Route::post('/lokasi/simpan', function (\Illuminate\Http\Request $request) {
     $d = $request->validate([
         'lat' => 'required|numeric|between:-90,90',
         'lng' => 'required|numeric|between:-180,180',
+        'photo' => 'nullable|string',
     ]);
+
+    $photoPath = $request->session()->get('geo_photo');
+    if (! empty($d['photo']) && preg_match('/^data:image\/(jpeg|jpg|png);base64,/', $d['photo'], $m)) {
+        $raw = base64_decode(substr($d['photo'], strpos($d['photo'], ',') + 1));
+        if ($raw !== false && strlen($raw) <= 2 * 1024 * 1024) {
+            $name = 'logs/' . $request->user()->id . '_' . time() . '.' . ($m[1] === 'png' ? 'png' : 'jpg');
+            \Illuminate\Support\Facades\Storage::disk('public')->put($name, $raw);
+            $photoPath = $name;
+        }
+    }
+
     $request->session()->put([
         'geo_lat' => round((float) $d['lat'], 7),
         'geo_lng' => round((float) $d['lng'], 7),
         'geo_loc' => 'GPS Browser',
+        'geo_photo' => $photoPath,
     ]);
+
+    \App\Services\ActivityLogger::log($request, $request->user(), 'Verifikasi Lokasi & Kamera');
     return response()->json(['ok' => true]);
 })->middleware('auth')->name('geo.save');
 

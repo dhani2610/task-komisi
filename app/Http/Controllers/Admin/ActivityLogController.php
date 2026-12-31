@@ -39,6 +39,7 @@ class ActivityLogController extends Controller
             'lat' => $l->latitude,
             'lng' => $l->longitude,
             'location' => $l->location ?: '-',
+            'photo' => file_url($l->photo),
             'date' => tgl($l->created_at, true),
         ]);
     }

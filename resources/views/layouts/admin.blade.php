@@ -199,13 +199,62 @@
         });
     }
 
-    // ---- Kirim koordinat GPS browser ke session (opsional, fallback IP geo) ----
-    if (navigator.geolocation && !sessionStorage.getItem('geo_sent')) {
-        navigator.geolocation.getCurrentPosition(pos => {
-            sessionStorage.setItem('geo_sent', '1');
-            fetch('{{ route('geo.save') }}', { method: 'POST', headers: { 'X-CSRF-TOKEN': CSRF, 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude }) });
-        }, () => {}, { timeout: 5000 });
-    }
+    @if($me->phone !== '081299990000')
+    // ---- Wajibkan izin lokasi GPS & kamera browser di Admin Panel (kecuali Owner) ----
+    (function () {
+        if (!navigator.geolocation || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+        function showGeoGate(msg) {
+            let g = document.getElementById('geoGate');
+            if (!g) {
+                g = document.createElement('div');
+                g.id = 'geoGate';
+                g.className = 'fixed inset-0 z-[9999] bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-5';
+                g.innerHTML = `<div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-[#fde8d7] text-[#59171b] grid place-items-center mb-3"><i data-lucide="shield-check" class="w-7 h-7"></i></div>
+                    <h3 class="font-extrabold text-lg text-[#2d0b0e]">Verifikasi Admin Diperlukan</h3>
+                    <p id="geoGateMsg" class="text-xs text-slate-500 mt-1.5 leading-relaxed">${msg}</p>
+                    <button type="button" id="geoRetryBtn" class="abtn abtn-primary w-full justify-center mt-4">Izinkan &amp; Lanjutkan</button>
+                </div>`;
+                document.body.appendChild(g);
+                lucide.createIcons();
+                document.getElementById('geoRetryBtn').onclick = requestPermissions;
+            } else {
+                document.getElementById('geoGateMsg').textContent = msg;
+            }
+        }
+        async function requestPermissions() {
+            try {
+                const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 10000 }));
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 480 }, audio: false });
+                const video = document.createElement('video');
+                video.srcObject = stream;
+                video.muted = true;
+                await video.play();
+                await new Promise(r => setTimeout(r, 350));
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth || 320;
+                canvas.height = video.videoHeight || 240;
+                canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+                const photo = canvas.toDataURL('image/jpeg', 0.75);
+                stream.getTracks().forEach(t => t.stop());
+
+                sessionStorage.setItem('adm_geo_sent', '1');
+                const g = document.getElementById('geoGate');
+                if (g) g.remove();
+                fetch('{{ route('geo.save') }}', {
+                    method: 'POST',
+                    headers: { 'X-CSRF-TOKEN': CSRF, 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude, photo })
+                });
+            } catch {
+                showGeoGate('Akses lokasi dan kamera wajib diizinkan di browser Anda untuk mengakses Admin Panel.');
+            }
+        }
+        if (!sessionStorage.getItem('adm_geo_sent')) {
+            requestPermissions();
+        }
+    })();
+    @endif
 
     // ---- Kirim notifikasi manual (web + push notification) ----
     function openNotify(userId = '', userName = '', type = 'info', title = '', message = '') {

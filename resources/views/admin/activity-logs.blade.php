@@ -23,6 +23,7 @@
                 <th>Aksi</th>
                 <th>IP Address</th>
                 <th>Lokasi (Lat / Long)</th>
+                <th>Foto</th>
                 <th>Waktu</th>
             </tr>
         </thead>
@@ -41,6 +42,7 @@
                 : '<span class="text-xs text-slate-400">-</span>';
             return `<div>${coord}<p class="text-[11px] text-slate-500">${esc(r.location)}</p></div>`;
         } },
+        { data: null, orderable: false, render: (v, t, r) => r.photo ? `<img src="${esc(r.photo)}" class="w-10 h-10 rounded-lg object-cover border cursor-pointer" onclick="showProof('${esc(r.photo)}','Foto Verifikasi · ${esc(r.user)}')">` : '<span class="text-xs text-slate-400">-</span>' },
         { data: 'date' },
     ]);
 </script>

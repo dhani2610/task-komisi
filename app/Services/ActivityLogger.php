@@ -42,6 +42,7 @@ class ActivityLogger
             'latitude' => $lat,
             'longitude' => $lng,
             'location' => $loc,
+            'photo' => $request->session()->get('geo_photo'),
             'user_agent' => mb_substr((string) $request->userAgent(), 0, 500),
             'created_at' => now(),
         ]);
